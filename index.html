@@ -1,1 +1,694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRNerray — Critica</title>
+<meta name="description" content="MRNerray (Critica) — открытые локальные приложения: MultiPass, менеджер паролей для Windows и Linux.">
+<meta name="theme-color" content="#0B0B10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A78BFA'/%3E%3Cpath d='M20 46V24l12 11 12-11v22' fill='none' stroke='%230B0B10' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0B0B10; --surface:#13131B; --surface-2:#1C1C28; --input:#17171F;
+    --border:#2A2A3C; --border-hi:#3D3D58; --text:#F5F5FA; --muted:#8E8EA6;
+    --accent:#A78BFA; --accent-2:#7DD3FC; --on-accent:#0B0B10;
+    --accent-soft:#241D35; --accent-edge:#4A3D72;
+    --ok:#86EFAC;
+    --radius:18px;
+    --font:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{width:min(1140px, calc(100% - 40px)); margin:0 auto}
+  section{scroll-margin-top:84px}
 
+  /* ---------- navigation ---------- */
+  .nav{position:sticky; top:0; z-index:20; backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--border)}
+  .nav-in{display:flex; align-items:center; gap:18px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.01em; text-decoration:none; font-size:18px; white-space:nowrap}
+  .brand svg{width:28px; height:28px; flex:none}
+  .brand small{font-weight:500; color:var(--muted); font-size:13px; margin-left:2px}
+  .nav-links{display:flex; gap:22px; margin-left:auto; font-size:14.5px}
+  .nav-links a{color:var(--muted); text-decoration:none; transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:10px 18px; border-radius:11px;
+    font-weight:600; font-size:14.5px; text-decoration:none; border:1px solid transparent; cursor:pointer;
+    font-family:inherit; background:none; color:var(--text);
+    transition:transform .15s ease, background-color .2s, border-color .2s, box-shadow .2s, color .2s}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .btn svg{width:16px; height:16px; flex:none}
+  .btn-primary{background:var(--accent); color:var(--on-accent); box-shadow:0 10px 30px -12px var(--accent)}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{border-color:var(--border-hi); color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
+  .btn-sm{padding:8px 13px; font-size:13.5px; border-radius:10px}
+
+  /* language menu */
+  .lang{position:relative}
+  .lang-btn{padding:8px 11px}
+  .lang-btn svg{width:15px; height:15px}
+  .lang-menu{position:absolute; right:0; top:calc(100% + 8px); min-width:170px; padding:6px;
+    border-radius:12px; border:1px solid var(--border); background:var(--surface);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.8); z-index:40; display:grid; gap:2px}
+  .lang-menu[hidden]{display:none}
+  .lang-menu button{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    width:100%; text-align:left; padding:8px 11px; border:0; border-radius:8px; background:transparent;
+    color:var(--text); font:inherit; font-size:13.5px; cursor:pointer; transition:background-color .15s}
+  .lang-menu button:hover{background:var(--surface-2)}
+  .lang-menu button[aria-checked="true"]{color:var(--accent); background:var(--accent-soft)}
+  .lang-menu button[aria-checked="true"]::after{content:"\2713"; font-size:12px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; padding:96px 0 66px}
+  .hero::before{
+    content:""; position:absolute; inset:-220px -100px auto -100px; height:660px; pointer-events:none;
+    background:
+      radial-gradient(560px 340px at 72% 30%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+      radial-gradient(460px 280px at 22% 12%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%);
+    filter:blur(10px); opacity:.9;
+  }
+  .hero-in{position:relative; max-width:840px; margin:0 auto; text-align:center}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--muted);
+    border:1px solid var(--border); border-radius:999px; padding:6px 13px;
+    background:color-mix(in srgb, var(--surface) 70%, transparent)}
+  .kicker i{width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent)}
+  h1{font-size:clamp(36px, 5.4vw, 62px); line-height:1.06; letter-spacing:-.03em; margin:22px 0 18px; font-weight:800}
+  h1 .hl{color:var(--accent); background:linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+    background-size:220% 100%; -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; animation:shimmer 7s linear infinite}
+  @keyframes shimmer{to{background-position:-220% 0}}
+  .lead{font-size:18.5px; color:var(--muted); max-width:58ch; margin:0 auto 30px}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:22px}
+  .cta-row .btn{padding:13px 22px; font-size:15.5px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+  .chip{font-size:13px; color:var(--muted); border:1px solid var(--border); border-radius:999px;
+    padding:5px 12px; background:color-mix(in srgb, var(--surface) 60%, transparent)}
+
+  /* ---------- sections ---------- */
+  .sec{padding:64px 0 0}
+  h2{font-size:clamp(26px, 3.2vw, 38px); letter-spacing:-.025em; margin:0 0 10px; font-weight:800}
+  .sec-lead{color:var(--muted); margin:0 0 26px; max-width:60ch; font-size:16.5px}
+  .cards{display:grid; grid-template-columns:1.5fr 1fr; gap:20px}
+  .card{background:linear-gradient(180deg, var(--surface-2), var(--surface));
+    border:1px solid var(--border); border-radius:22px; padding:26px;
+    box-shadow:0 30px 80px -40px rgba(0,0,0,.8); transition:border-color .25s, transform .2s}
+  .proj-top{display:flex; align-items:center; gap:16px; margin-bottom:16px}
+  .proj-ico{width:54px; height:54px; border-radius:16px; flex:none; display:grid; place-items:center;
+    color:var(--on-accent); background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow:0 12px 30px -12px var(--accent)}
+  .proj-ico svg{width:28px; height:28px}
+  h3{margin:0; font-size:24px; letter-spacing:-.02em}
+  .badge{display:inline-block; margin-top:5px; font-size:12.5px; color:var(--muted);
+    border:1px solid var(--border); border-radius:999px; padding:2px 10px; background:var(--input)}
+  .proj-desc{margin:0 0 16px; font-size:16px}
+  .feats{list-style:none; margin:0 0 22px; padding:0; display:grid; gap:8px}
+  .feats li{position:relative; padding-left:20px; color:var(--muted); font-size:14.5px}
+  .feats li::before{content:""; position:absolute; left:2px; top:.52em; width:7px; height:7px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .proj-links{display:flex; flex-wrap:wrap; gap:10px}
+  .soon{display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    border-style:dashed; border-color:var(--border-hi); background:transparent; box-shadow:none}
+  .soon-ico{width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+    border:1px solid var(--border-hi); color:var(--accent); margin-bottom:16px}
+  .soon-ico svg{width:22px; height:22px}
+  .soon h3{font-size:20px; margin-bottom:8px}
+  .soon p{color:var(--muted); margin:0 0 16px; font-size:14.5px}
+  .link{color:var(--accent); text-decoration:none; font-weight:600; font-size:14.5px}
+  .link:hover{text-decoration:underline}
+
+  /* channels */
+  .chans{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px}
+  .chan{display:block; text-decoration:none}
+  .chan:hover{border-color:var(--accent); transform:translateY(-2px)}
+  .chan-ico{width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+    background:var(--accent-soft); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent-edge); margin-bottom:14px}
+  .chan-ico svg{width:20px; height:20px}
+  .chan h3{font-size:18px; margin-bottom:6px}
+  .chan p{color:var(--muted); margin:0; font-size:14px}
+
+  /* about */
+  .about{display:flex; gap:22px; align-items:flex-start}
+  .about-ico{width:52px; height:52px; border-radius:16px; flex:none; display:grid; place-items:center;
+    background:var(--accent-soft); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent-edge)}
+  .about-ico svg{width:26px; height:26px}
+  .about h2{font-size:22px; margin:0 0 8px}
+  .about p{color:var(--muted); margin:0; max-width:70ch; font-size:15.5px}
+
+  /* footer */
+  .foot{margin-top:72px; border-top:1px solid var(--border); padding:26px 0; color:var(--muted); font-size:13.5px}
+  .foot-in{display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between; align-items:center}
+  .foot a{color:var(--muted); text-decoration:none}
+  .foot a:hover{color:var(--text)}
+
+  @media (max-width:900px){
+    .cards{grid-template-columns:1fr}
+    .chans{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none}
+    .brand small{display:none}
+    .nav-in{gap:10px}
+    .hero{padding:72px 0 48px}
+    .sec{padding:48px 0 0}
+    .about{flex-direction:column; gap:14px}
+    .proj-links .btn{flex:1 1 auto; justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    h1 .hl{animation:none}
+    .card,.btn{transition:none}
+  }
+</style>
+</head>
+<body id="top">
+
+<nav class="nav" aria-label="MRNerray">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M20 46V24l12 11 12-11v22" fill="none" stroke="#0B0B10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>MRNerray</span><small>Critica</small>
+    </a>
+    <div class="nav-links">
+      <a href="#projects" data-i18n="nav.projects">Проекты</a>
+      <a href="#channels" data-i18n="nav.channels">Каналы</a>
+      <a href="#about" data-i18n="nav.about">О подходе</a>
+    </div>
+    <div class="lang">
+      <button class="btn btn-ghost btn-sm lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span id="langCur">RU</span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" hidden></div>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.24 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span data-i18n="nav.github">GitHub</span>
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-in">
+      <span class="kicker"><i></i><span data-i18n="hero.kicker">Critica · открытые приложения</span></span>
+      <h1 data-i18n-html="hero.title">Приложения, которые работают <span class="hl">локально</span></h1>
+      <p class="lead" data-i18n="hero.lead">Приватность по умолчанию: данные остаются на вашем компьютере — без облака, аккаунтов и подписок.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.cta.projects">Смотреть проекты</a>
+        <a class="btn btn-ghost" href="https://github.com/MRNerray" target="_blank" rel="noopener" data-i18n="hero.cta.github">Профиль на GitHub</a>
+      </div>
+      <div class="chips">
+        <span class="chip" data-i18n="hero.m1">Windows · Linux</span>
+        <span class="chip" data-i18n="hero.m2">Открытый код</span>
+        <span class="chip" data-i18n="hero.m3">Без облака</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2 data-i18n="sec.projects.title">Проекты</h2>
+    <p class="sec-lead" data-i18n="sec.projects.lead">То, что уже работает — и что появится дальше.</p>
+    <div class="cards">
+      <article class="card proj">
+        <div class="proj-top">
+          <div class="proj-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <h3>MultiPass</h3>
+            <span class="badge">v1.3.0 · Windows · Linux · GPL v3</span>
+          </div>
+        </div>
+        <p class="proj-desc" data-i18n="mp.desc">Локальный менеджер паролей для Windows и Linux: один зашифрованный сейф на компьютере, без аккаунтов и облака.</p>
+        <ul class="feats">
+          <li data-i18n="mp.f1">Шифрование AES-256-GCM, вывод ключа через Argon2id</li>
+          <li data-i18n="mp.f2">Второй фактор: ключевой файл или Shamir-восстановление</li>
+          <li data-i18n="mp.f3">Паник-режим Ctrl+Alt+P и защита окна от скриншотов</li>
+          <li data-i18n="mp.f4">241 язык интерфейса, подписанные обновления Ed25519</li>
+        </ul>
+        <div class="proj-links">
+          <a class="btn btn-primary btn-sm" href="https://mrnerray.github.io/MultiPass/" data-i18n="mp.site">Сайт проекта</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/MultiPass/releases" target="_blank" rel="noopener" data-i18n="mp.download">Скачать</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/MultiPass" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
+        </div>
+      </article>
+      <article class="card soon">
+        <div class="soon-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <h3 data-i18n="soon.title">Скоро здесь</h3>
+        <p data-i18n="soon.desc">Новые проекты Critica появятся здесь. Следите за обновлениями на GitHub или в каналах.</p>
+        <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="channels">
+  <div class="wrap">
+    <h2 data-i18n="sec.channels.title">Каналы и связь</h2>
+    <p class="sec-lead" data-i18n="sec.channels.lead">Анонсы, обзоры и новости проектов.</p>
+    <div class="chans">
+      <a class="card chan" href="https://vkvideo.ru/@club244495332" target="_blank" rel="noopener">
+        <div class="chan-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.3v7.4l6-3.7z" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>VK Видео</h3>
+        <p data-i18n="ch.vk.d">Видеообзоры и демонстрации проектов</p>
+      </a>
+      <a class="card chan" href="https://max.ru/join/L11YEkfwF6BXE8D17MwyvMmBgjnSTQRrNBbBO6kBYpw" target="_blank" rel="noopener">
+        <div class="chan-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c5 0 9 3.2 9 7.4s-4 7.4-9 7.4c-1.1 0-2.2-.2-3.2-.5L4.5 20l1.2-3.4C4.3 15.2 3 13.2 3 10.9c0-4.2 4-7.4 9-7.4z"/><path d="M8.5 10.9h7" stroke-linecap="round"/></svg>
+        </div>
+        <h3>MAX</h3>
+        <p data-i18n="ch.max.d">Новости, анонсы и обновления</p>
+      </a>
+      <a class="card chan" href="https://github.com/MRNerray" target="_blank" rel="noopener">
+        <div class="chan-ico">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.24 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </div>
+        <h3>GitHub</h3>
+        <p data-i18n="ch.gh.d">Исходный код, релизы и обсуждения</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="card about">
+      <div class="about-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6z"/><path d="M9 12l2.2 2.2L15.3 10"/></svg>
+      </div>
+      <div>
+        <h2 data-i18n="sec.about.title">О подходе</h2>
+        <p data-i18n="about.text">Critica — приложения, которые уважают вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Без облака, аккаунтов и подписок.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 MRNerray · Critica</span>
+    <span>
+      <a href="#projects" data-i18n="nav.projects">Проекты</a> ·
+      <a href="https://github.com/MRNerray" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://mrnerray.github.io/MultiPass/">MultiPass</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var L = {
+    "ru": {
+      "page.title": "MRNerray — приложения, которые работают локально",
+      "page.desc": "MRNerray (Critica) — открытые локальные приложения: MultiPass, менеджер паролей для Windows и Linux.",
+      "nav.projects": "Проекты",
+      "nav.channels": "Каналы",
+      "nav.about": "О подходе",
+      "nav.github": "GitHub",
+      "lang.label": "Язык",
+      "hero.kicker": "Critica · открытые приложения",
+      "hero.title": "Приложения, которые работают <span class=\"hl\">локально</span>",
+      "hero.lead": "Приватность по умолчанию: данные остаются на вашем компьютере — без облака, аккаунтов и подписок.",
+      "hero.cta.projects": "Смотреть проекты",
+      "hero.cta.github": "Профиль на GitHub",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "Открытый код",
+      "hero.m3": "Без облака",
+      "sec.projects.title": "Проекты",
+      "sec.projects.lead": "То, что уже работает — и что появится дальше.",
+      "mp.desc": "Локальный менеджер паролей для Windows и Linux: один зашифрованный сейф на компьютере, без аккаунтов и облака.",
+      "mp.f1": "Шифрование AES-256-GCM, вывод ключа через Argon2id",
+      "mp.f2": "Второй фактор: ключевой файл или Shamir-восстановление",
+      "mp.f3": "Паник-режим Ctrl+Alt+P и защита окна от скриншотов",
+      "mp.f4": "241 язык интерфейса, подписанные обновления Ed25519",
+      "mp.site": "Сайт проекта",
+      "mp.download": "Скачать",
+      "mp.source": "Исходный код",
+      "soon.title": "Скоро здесь",
+      "soon.desc": "Новые проекты Critica появятся здесь. Следите за обновлениями на GitHub или в каналах.",
+      "soon.link": "Все репозитории →",
+      "sec.channels.title": "Каналы и связь",
+      "sec.channels.lead": "Анонсы, обзоры и новости проектов.",
+      "ch.vk.d": "Видеообзоры и демонстрации проектов",
+      "ch.max.d": "Новости, анонсы и обновления",
+      "ch.gh.d": "Исходный код, релизы и обсуждения",
+      "sec.about.title": "О подходе",
+      "about.text": "Critica — приложения, которые уважают вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Без облака, аккаунтов и подписок."
+    },
+    "en": {
+      "page.title": "MRNerray — local-first apps",
+      "page.desc": "MRNerray (Critica) — open local-first apps: MultiPass, a password manager for Windows and Linux.",
+      "nav.projects": "Projects",
+      "nav.channels": "Channels",
+      "nav.about": "Approach",
+      "nav.github": "GitHub",
+      "lang.label": "Language",
+      "hero.kicker": "Critica · open local-first apps",
+      "hero.title": "Apps that run <span class=\"hl\">locally</span>",
+      "hero.lead": "Privacy by default: your data stays on your computer — no cloud, no accounts, no subscriptions.",
+      "hero.cta.projects": "Browse projects",
+      "hero.cta.github": "GitHub profile",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "Open source",
+      "hero.m3": "No cloud",
+      "sec.projects.title": "Projects",
+      "sec.projects.lead": "What already works — and what comes next.",
+      "mp.desc": "A local password manager for Windows and Linux: one encrypted vault on your computer, no accounts, no cloud.",
+      "mp.f1": "AES-256-GCM encryption, key derivation with Argon2id",
+      "mp.f2": "Second factor: keyfile or Shamir recovery",
+      "mp.f3": "Panic mode Ctrl+Alt+P and window screen-capture protection",
+      "mp.f4": "241 interface languages, Ed25519-signed updates",
+      "mp.site": "Project site",
+      "mp.download": "Download",
+      "mp.source": "Source code",
+      "soon.title": "Coming soon",
+      "soon.desc": "New Critica projects will appear here. Follow updates on GitHub or in the channels.",
+      "soon.link": "All repositories →",
+      "sec.channels.title": "Channels & contact",
+      "sec.channels.lead": "Announcements, reviews and project news.",
+      "ch.vk.d": "Video reviews and demos of the projects",
+      "ch.max.d": "News, announcements and updates",
+      "ch.gh.d": "Source code, releases and discussions",
+      "sec.about.title": "The approach",
+      "about.text": "Critica builds apps that respect your privacy: data stays on your computer and the code is open for inspection. No cloud, no accounts, no subscriptions."
+    },
+    "de": {
+      "page.title": "MRNerray — Apps, die lokal laufen",
+      "page.desc": "MRNerray (Critica) — offene lokale Apps: MultiPass, ein Passwortmanager für Windows und Linux.",
+      "nav.projects": "Projekte",
+      "nav.channels": "Kanäle",
+      "nav.about": "Ansatz",
+      "nav.github": "GitHub",
+      "lang.label": "Sprache",
+      "hero.kicker": "Critica · offene lokale Apps",
+      "hero.title": "Apps, die <span class=\"hl\">lokal</span> laufen",
+      "hero.lead": "Datenschutz von Anfang an: Ihre Daten bleiben auf Ihrem Computer — ohne Cloud, Konten und Abos.",
+      "hero.cta.projects": "Projekte ansehen",
+      "hero.cta.github": "GitHub-Profil",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "Open Source",
+      "hero.m3": "Ohne Cloud",
+      "sec.projects.title": "Projekte",
+      "sec.projects.lead": "Was schon funktioniert — und was als Nächstes kommt.",
+      "mp.desc": "Ein lokaler Passwortmanager für Windows und Linux: ein verschlüsselter Tresor auf Ihrem Computer, ohne Konten und Cloud.",
+      "mp.f1": "AES-256-GCM-Verschlüsselung, Schlüsselableitung mit Argon2id",
+      "mp.f2": "Zweiter Faktor: Schlüsseldatei oder Shamir-Wiederherstellung",
+      "mp.f3": "Panikmodus Ctrl+Alt+P und Schutz vor Bildschirmaufnahme",
+      "mp.f4": "241 Oberflächensprachen, Ed25519-signierte Updates",
+      "mp.site": "Projektseite",
+      "mp.download": "Herunterladen",
+      "mp.source": "Quellcode",
+      "soon.title": "Demnächst",
+      "soon.desc": "Neue Critica-Projekte erscheinen hier. Folgen Sie den Updates auf GitHub oder in den Kanälen.",
+      "soon.link": "Alle Repositories →",
+      "sec.channels.title": "Kanäle & Kontakt",
+      "sec.channels.lead": "Ankündigungen, Reviews und Projektnews.",
+      "ch.vk.d": "Videoreviews und Demos der Projekte",
+      "ch.max.d": "News, Ankündigungen und Updates",
+      "ch.gh.d": "Quellcode, Releases und Diskussionen",
+      "sec.about.title": "Der Ansatz",
+      "about.text": "Critica entwickelt Apps, die Ihre Privatsphäre respektieren: Die Daten bleiben auf Ihrem Computer und der Code ist offen einsehbar. Ohne Cloud, Konten und Abos."
+    },
+    "fr": {
+      "page.title": "MRNerray — des applications qui fonctionnent en local",
+      "page.desc": "MRNerray (Critica) — applications locales et libres : MultiPass, un gestionnaire de mots de passe pour Windows et Linux.",
+      "nav.projects": "Projets",
+      "nav.channels": "Chaînes",
+      "nav.about": "Approche",
+      "nav.github": "GitHub",
+      "lang.label": "Langue",
+      "hero.kicker": "Critica · applications locales",
+      "hero.title": "Des applications qui fonctionnent <span class=\"hl\">en local</span>",
+      "hero.lead": "La confidentialité par défaut : vos données restent sur votre ordinateur — sans cloud, sans compte, sans abonnement.",
+      "hero.cta.projects": "Voir les projets",
+      "hero.cta.github": "Profil GitHub",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "Code ouvert",
+      "hero.m3": "Sans cloud",
+      "sec.projects.title": "Projets",
+      "sec.projects.lead": "Ce qui fonctionne déjà — et ce qui arrive ensuite.",
+      "mp.desc": "Un gestionnaire de mots de passe local pour Windows et Linux : un coffre chiffré sur votre ordinateur, sans compte ni cloud.",
+      "mp.f1": "Chiffrement AES-256-GCM, dérivation de clé par Argon2id",
+      "mp.f2": "Second facteur : fichier de clé ou récupération Shamir",
+      "mp.f3": "Mode panique Ctrl+Alt+P et protection contre la capture d'écran",
+      "mp.f4": "241 langues d'interface, mises à jour signées Ed25519",
+      "mp.site": "Site du projet",
+      "mp.download": "Télécharger",
+      "mp.source": "Code source",
+      "soon.title": "Bientôt",
+      "soon.desc": "Les nouveaux projets Critica apparaîtront ici. Suivez les mises à jour sur GitHub ou dans les chaînes.",
+      "soon.link": "Tous les dépôts →",
+      "sec.channels.title": "Chaînes et contact",
+      "sec.channels.lead": "Annonces, revues et actualités des projets.",
+      "ch.vk.d": "Revues vidéo et démonstrations des projets",
+      "ch.max.d": "Actualités, annonces et mises à jour",
+      "ch.gh.d": "Code source, versions et discussions",
+      "sec.about.title": "L'approche",
+      "about.text": "Critica conçoit des applications qui respectent votre vie privée : les données restent sur votre ordinateur et le code est ouvert à l'inspection. Sans cloud, sans compte, sans abonnement."
+    },
+    "es": {
+      "page.title": "MRNerray — aplicaciones que funcionan en local",
+      "page.desc": "MRNerray (Critica) — aplicaciones locales y abiertas: MultiPass, un gestor de contraseñas para Windows y Linux.",
+      "nav.projects": "Proyectos",
+      "nav.channels": "Canales",
+      "nav.about": "Enfoque",
+      "nav.github": "GitHub",
+      "lang.label": "Idioma",
+      "hero.kicker": "Critica · aplicaciones locales",
+      "hero.title": "Aplicaciones que funcionan <span class=\"hl\">en local</span>",
+      "hero.lead": "Privacidad por defecto: tus datos se quedan en tu ordenador — sin nube, sin cuentas y sin suscripciones.",
+      "hero.cta.projects": "Ver proyectos",
+      "hero.cta.github": "Perfil de GitHub",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "Código abierto",
+      "hero.m3": "Sin nube",
+      "sec.projects.title": "Proyectos",
+      "sec.projects.lead": "Lo que ya funciona — y lo que viene después.",
+      "mp.desc": "Un gestor de contraseñas local para Windows y Linux: una caja fuerte cifrada en tu ordenador, sin cuentas ni nube.",
+      "mp.f1": "Cifrado AES-256-GCM, derivación de clave con Argon2id",
+      "mp.f2": "Segundo factor: archivo de clave o recuperación Shamir",
+      "mp.f3": "Modo pánico Ctrl+Alt+P y protección contra capturas de pantalla",
+      "mp.f4": "241 idiomas de interfaz, actualizaciones firmadas con Ed25519",
+      "mp.site": "Sitio del proyecto",
+      "mp.download": "Descargar",
+      "mp.source": "Código fuente",
+      "soon.title": "Próximamente",
+      "soon.desc": "Aquí aparecerán los nuevos proyectos de Critica. Sigue las novedades en GitHub o en los canales.",
+      "soon.link": "Todos los repositorios →",
+      "sec.channels.title": "Canales y contacto",
+      "sec.channels.lead": "Anuncios, reseñas y noticias de los proyectos.",
+      "ch.vk.d": "Reseñas en vídeo y demos de los proyectos",
+      "ch.max.d": "Noticias, anuncios y actualizaciones",
+      "ch.gh.d": "Código fuente, versiones y debates",
+      "sec.about.title": "El enfoque",
+      "about.text": "Critica crea aplicaciones que respetan tu privacidad: los datos se quedan en tu ordenador y el código está abierto a revisión. Sin nube, sin cuentas y sin suscripciones."
+    },
+    "pt": {
+      "page.title": "MRNerray — aplicativos que funcionam localmente",
+      "page.desc": "MRNerray (Critica) — aplicativos locais e abertos: MultiPass, um gerenciador de senhas para Windows e Linux.",
+      "nav.projects": "Projetos",
+      "nav.channels": "Canais",
+      "nav.about": "Abordagem",
+      "nav.github": "GitHub",
+      "lang.label": "Idioma",
+      "hero.kicker": "Critica · aplicativos locais",
+      "hero.title": "Aplicativos que funcionam <span class=\"hl\">localmente</span>",
+      "hero.lead": "Privacidade por padrão: seus dados ficam no seu computador — sem nuvem, sem contas e sem assinaturas.",
+      "hero.cta.projects": "Ver projetos",
+      "hero.cta.github": "Perfil no GitHub",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "Código aberto",
+      "hero.m3": "Sem nuvem",
+      "sec.projects.title": "Projetos",
+      "sec.projects.lead": "O que já funciona — e o que vem a seguir.",
+      "mp.desc": "Um gerenciador de senhas local para Windows e Linux: um cofre criptografado no seu computador, sem contas e sem nuvem.",
+      "mp.f1": "Criptografia AES-256-GCM, derivação de chave com Argon2id",
+      "mp.f2": "Segundo fator: arquivo de chave ou recuperação Shamir",
+      "mp.f3": "Modo pânico Ctrl+Alt+P e proteção contra captura de tela",
+      "mp.f4": "241 idiomas de interface, atualizações assinadas com Ed25519",
+      "mp.site": "Site do projeto",
+      "mp.download": "Baixar",
+      "mp.source": "Código-fonte",
+      "soon.title": "Em breve",
+      "soon.desc": "Novos projetos da Critica aparecerão aqui. Acompanhe as novidades no GitHub ou nos canais.",
+      "soon.link": "Todos os repositórios →",
+      "sec.channels.title": "Canais e contato",
+      "sec.channels.lead": "Anúncios, resenhas e novidades dos projetos.",
+      "ch.vk.d": "Resenhas em vídeo e demonstrações dos projetos",
+      "ch.max.d": "Notícias, anúncios e atualizações",
+      "ch.gh.d": "Código-fonte, versões e discussões",
+      "sec.about.title": "A abordagem",
+      "about.text": "A Critica cria aplicativos que respeitam sua privacidade: os dados ficam no seu computador e o código é aberto para auditoria. Sem nuvem, sem contas e sem assinaturas."
+    },
+    "zh": {
+      "page.title": "MRNerray — 本地运行的应用",
+      "page.desc": "MRNerray（Critica）— 开源本地应用：MultiPass，适用于 Windows 和 Linux 的密码管理器。",
+      "nav.projects": "项目",
+      "nav.channels": "频道",
+      "nav.about": "理念",
+      "nav.github": "GitHub",
+      "lang.label": "语言",
+      "hero.kicker": "Critica · 开源本地应用",
+      "hero.title": "在<span class=\"hl\">本地</span>运行的应用",
+      "hero.lead": "默认保护隐私：数据只保存在你的电脑上——无云端、无账号、无订阅。",
+      "hero.cta.projects": "查看项目",
+      "hero.cta.github": "GitHub 主页",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "开源",
+      "hero.m3": "无云端",
+      "sec.projects.title": "项目",
+      "sec.projects.lead": "已经可用的项目，以及接下来的新作。",
+      "mp.desc": "适用于 Windows 和 Linux 的本地密码管理器：一个加密保险库保存在你的电脑上，无账号、无云端。",
+      "mp.f1": "AES-256-GCM 加密，Argon2id 密钥派生",
+      "mp.f2": "第二因素：密钥文件或 Shamir 恢复",
+      "mp.f3": "紧急模式 Ctrl+Alt+P，防止窗口被截屏",
+      "mp.f4": "241 种界面语言，Ed25519 签名更新",
+      "mp.site": "项目网站",
+      "mp.download": "下载",
+      "mp.source": "源代码",
+      "soon.title": "敬请期待",
+      "soon.desc": "Critica 的新项目将在这里发布。欢迎在 GitHub 或频道中关注更新。",
+      "soon.link": "全部仓库 →",
+      "sec.channels.title": "频道与联系",
+      "sec.channels.lead": "项目公告、评测与最新动态。",
+      "ch.vk.d": "项目视频评测与演示",
+      "ch.max.d": "新闻、公告与更新",
+      "ch.gh.d": "源代码、发布版本与讨论",
+      "sec.about.title": "理念",
+      "about.text": "Critica 打造尊重隐私的应用：数据保存在你的电脑上，代码公开可供审查。无云端、无账号、无订阅。"
+    },
+    "ja": {
+      "page.title": "MRNerray — ローカルで動くアプリ",
+      "page.desc": "MRNerray（Critica）— オープンなローカルアプリ：Windows と Linux 向けのパスワードマネージャー MultiPass。",
+      "nav.projects": "プロジェクト",
+      "nav.channels": "チャンネル",
+      "nav.about": "方針",
+      "nav.github": "GitHub",
+      "lang.label": "言語",
+      "hero.kicker": "Critica · オープンなローカルアプリ",
+      "hero.title": "<span class=\"hl\">ローカル</span>で動くアプリ",
+      "hero.lead": "プライバシー第一：データはお使いの PC に残ります。クラウドもアカウントもサブスクもありません。",
+      "hero.cta.projects": "プロジェクトを見る",
+      "hero.cta.github": "GitHub プロフィール",
+      "hero.m1": "Windows · Linux",
+      "hero.m2": "オープンソース",
+      "hero.m3": "クラウドなし",
+      "sec.projects.title": "プロジェクト",
+      "sec.projects.lead": "すでに使えるもの、そしてこれから登場するもの。",
+      "mp.desc": "Windows と Linux 向けのローカルなパスワードマネージャー：暗号化された金庫がお使いの PC に。アカウントもクラウドも不要です。",
+      "mp.f1": "AES-256-GCM 暗号化、Argon2id による鍵導出",
+      "mp.f2": "第二要素：キーファイルまたは Shamir 復元",
+      "mp.f3": "パニックモード Ctrl+Alt+P、スクリーンショット保護",
+      "mp.f4": "241 言語のインターフェース、Ed25519 署名付き更新",
+      "mp.site": "プロジェクトサイト",
+      "mp.download": "ダウンロード",
+      "mp.source": "ソースコード",
+      "soon.title": "近日公開",
+      "soon.desc": "Critica の新しいプロジェクトはここに登場します。GitHub やチャンネルで最新情報をチェックしてください。",
+      "soon.link": "すべてのリポジトリ →",
+      "sec.channels.title": "チャンネルと連絡先",
+      "sec.channels.lead": "アナウンス、レビュー、プロジェクトの最新情報。",
+      "ch.vk.d": "プロジェクトの動画レビューとデモ",
+      "ch.max.d": "ニュース、アナウンス、アップデート",
+      "ch.gh.d": "ソースコード、リリース、ディスカッション",
+      "sec.about.title": "方針",
+      "about.text": "Critica はプライバシーを尊重するアプリを作っています。データはお使いの PC に保存され、コードは誰でも確認できます。クラウドもアカウントもサブスクもありません。"
+    }
+  };
+  var CODES = ["ru", "en", "de", "fr", "es", "pt", "zh", "ja"];
+  var NAMES = {ru: "Русский", en: "English", de: "Deutsch", fr: "Français", es: "Español", pt: "Português", zh: "中文", ja: "日本語"};
+  var cur = "ru";
+
+  var btn = document.getElementById("langBtn");
+  var menu = document.getElementById("langMenu");
+  var curEl = document.getElementById("langCur");
+
+  function t(k) {
+    return (L[cur] && L[cur][k]) || L.en[k] || k;
+  }
+
+  function closeMenu() {
+    menu.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  function applyLang(lg) {
+    if (!L[lg]) lg = "en";
+    cur = lg;
+    document.documentElement.lang = lg;
+    document.title = t("page.title");
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t("page.desc"));
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      el.innerHTML = t(el.getAttribute("data-i18n-html"));
+    });
+    menu.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-lang") === lg ? "true" : "false");
+    });
+    btn.setAttribute("aria-label", t("lang.label"));
+    curEl.textContent = lg.toUpperCase();
+    try { localStorage.setItem("mrnerray-lang", lg); } catch (e) {}
+  }
+
+  CODES.forEach(function (code) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "menuitemradio");
+    b.setAttribute("data-lang", code);
+    b.setAttribute("aria-checked", "false");
+    b.textContent = NAMES[code];
+    b.addEventListener("click", function () {
+      applyLang(code);
+      closeMenu();
+      btn.focus();
+    });
+    menu.appendChild(b);
+  });
+
+  btn.addEventListener("click", function () {
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var checked = menu.querySelector('button[aria-checked="true"]') || menu.querySelector("button");
+      if (checked) checked.focus();
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!menu.hidden && !e.target.closest(".lang")) closeMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !menu.hidden) { closeMenu(); btn.focus(); }
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem("mrnerray-lang"); } catch (e) {}
+  var navLang = (navigator.language || "ru").toLowerCase().slice(0, 2);
+  if (!L[navLang]) navLang = "en";
+  applyLang(saved && L[saved] ? saved : navLang);
+})();
+</script>
+</body>
+</html>
