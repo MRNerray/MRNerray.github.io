@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRNerray — Critica</title>
-<meta name="description" content="Critica — мини-компания, которая делает открытые локальные приложения: MultiPass, менеджер паролей для Windows и Linux.">
+<meta name="description" content="Critica — мини-компания из Краснодара: локальные приложения (MultiPass), моды для Minecraft и собственный клиент Minecraft в планах.">
 <meta name="theme-color" content="#0B0B10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A78BFA'/%3E%3Cpath d='M20 46V24l12 11 12-11v22' fill='none' stroke='%230B0B10' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -90,8 +90,10 @@
   .cta-row{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:22px}
   .cta-row .btn{padding:13px 22px; font-size:15.5px}
   .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
-  .chip{font-size:13px; color:var(--muted); border:1px solid var(--border); border-radius:999px;
-    padding:5px 12px; background:color-mix(in srgb, var(--surface) 60%, transparent)}
+  .chip{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--muted);
+    border:1px solid var(--border); border-radius:999px; padding:5px 12px;
+    background:color-mix(in srgb, var(--surface) 60%, transparent)}
+  .chip svg{width:13px; height:13px; flex:none}
 
   /* ---------- sections ---------- */
   .sec{padding:64px 0 0}
@@ -122,6 +124,11 @@
   .soon-ico svg{width:22px; height:22px}
   .soon h3{font-size:20px; margin-bottom:8px}
   .soon p{color:var(--muted); margin:0 0 16px; font-size:14.5px}
+  .plans{list-style:none; margin:0 0 18px; padding:0; display:grid; gap:8px; width:100%}
+  .plans li{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px;
+    border-radius:12px; border:1px solid var(--border); background:var(--input); font-size:14px; font-weight:600}
+  .plans em{font-style:normal; font-weight:600; font-size:11.5px; color:var(--accent); border:1px solid var(--accent-edge);
+    background:var(--accent-soft); border-radius:999px; padding:2px 8px; white-space:nowrap}
   .link{color:var(--accent); text-decoration:none; font-weight:600; font-size:14.5px}
   .link:hover{text-decoration:underline}
 
@@ -201,12 +208,13 @@
     <div class="hero-in">
       <span class="kicker"><i></i><span data-i18n="hero.kicker">Critica · мини-компания</span></span>
       <h1 data-i18n-html="hero.title">Приложения, которые работают <span class="hl">локально</span></h1>
-      <p class="lead" data-i18n="hero.lead">Приватность по умолчанию: данные остаются на вашем компьютере — без облака, аккаунтов и подписок.</p>
+      <p class="lead" data-i18n="hero.lead">Приватность по умолчанию: данные остаются на вашем компьютере — без облака, аккаунтов и подписок. Помимо приложений, мы планируем моды для Minecraft и собственный клиент Minecraft.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projects" data-i18n="hero.cta.projects">Смотреть проекты</a>
         <a class="btn btn-ghost" href="https://github.com/MRNerray" target="_blank" rel="noopener" data-i18n="hero.cta.github">Профиль на GitHub</a>
       </div>
       <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="hero.geo">Краснодар, Россия</span></span>
         <span class="chip" data-i18n="hero.m1">Windows · Linux</span>
         <span class="chip" data-i18n="hero.m2">Открытый код</span>
         <span class="chip" data-i18n="hero.m3">Без облака</span>
@@ -249,7 +257,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <h3 data-i18n="soon.title">Скоро здесь</h3>
-        <p data-i18n="soon.desc">Новые проекты Critica появятся здесь. Следите за обновлениями на GitHub или в каналах.</p>
+        <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — моды для Minecraft и собственный клиент Minecraft.</p>
+        <ul class="plans">
+          <li><span data-i18n="soon.mods">Моды для Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
+          <li><span data-i18n="soon.client">Клиент Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
+        </ul>
         <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
       </article>
     </div>
@@ -294,7 +306,7 @@
       </div>
       <div>
         <h2 data-i18n="sec.about.title">О компании</h2>
-        <p data-i18n="about.text">Critica — мини-компания, которая делает приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Без облака, аккаунтов и подписок.</p>
+        <p data-i18n="about.text">Critica — мини-компания из Краснодара. Делаем локальные приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Помимо приложений, в планах — моды для Minecraft и собственный клиент Minecraft. Без облака, аккаунтов и подписок.</p>
       </div>
     </div>
   </div>
@@ -303,7 +315,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© 2026 MRNerray · Critica</span>
+    <span>© 2026 MRNerray · Critica · <span data-i18n="hero.geo">Краснодар, Россия</span></span>
     <span>
       <a href="#projects" data-i18n="nav.projects">Проекты</a> ·
       <a href="https://github.com/MRNerray" target="_blank" rel="noopener">GitHub</a> ·
@@ -318,15 +330,16 @@
   var L = {
     "ru": {
       "page.title": "MRNerray — приложения, которые работают локально",
-      "page.desc": "Critica — мини-компания, которая делает открытые локальные приложения: MultiPass, менеджер паролей для Windows и Linux.",
+      "page.desc": "Critica — мини-компания из Краснодара: локальные приложения (MultiPass), моды для Minecraft и собственный клиент Minecraft в планах.",
       "nav.projects": "Проекты",
       "nav.channels": "Каналы",
       "nav.about": "О компании",
       "nav.github": "GitHub",
       "lang.label": "Язык",
       "hero.kicker": "Critica · мини-компания",
+      "hero.geo": "Краснодар, Россия",
       "hero.title": "Приложения, которые работают <span class=\"hl\">локально</span>",
-      "hero.lead": "Приватность по умолчанию: данные остаются на вашем компьютере — без облака, аккаунтов и подписок.",
+      "hero.lead": "Приватность по умолчанию: данные остаются на вашем компьютере — без облака, аккаунтов и подписок. Помимо приложений, мы планируем моды для Minecraft и собственный клиент Minecraft.",
       "hero.cta.projects": "Смотреть проекты",
       "hero.cta.github": "Профиль на GitHub",
       "hero.m1": "Windows · Linux",
@@ -343,7 +356,10 @@
       "mp.download": "Скачать",
       "mp.source": "Исходный код",
       "soon.title": "Скоро здесь",
-      "soon.desc": "Новые проекты Critica появятся здесь. Следите за обновлениями на GitHub или в каналах.",
+      "soon.desc": "Мы делаем не только приложения: в планах — моды для Minecraft и собственный клиент Minecraft.",
+      "soon.mods": "Моды для Minecraft",
+      "soon.client": "Клиент Minecraft",
+      "soon.plan": "планируется",
       "soon.link": "Все репозитории →",
       "sec.channels.title": "Каналы и связь",
       "sec.channels.lead": "Анонсы, обзоры и новости проектов.",
@@ -351,19 +367,20 @@
       "ch.max.d": "Новости, анонсы и обновления",
       "ch.gh.d": "Исходный код, релизы и обсуждения",
       "sec.about.title": "О компании",
-      "about.text": "Critica — мини-компания, которая делает приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Без облака, аккаунтов и подписок."
+      "about.text": "Critica — мини-компания из Краснодара. Делаем локальные приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Помимо приложений, в планах — моды для Minecraft и собственный клиент Minecraft. Без облака, аккаунтов и подписок."
     },
     "en": {
       "page.title": "MRNerray — local-first apps",
-      "page.desc": "Critica is a micro-company building open local-first apps: MultiPass, a password manager for Windows and Linux.",
+      "page.desc": "Critica is a micro-company from Krasnodar: local-first apps (MultiPass), with Minecraft mods and our own Minecraft client planned.",
       "nav.projects": "Projects",
       "nav.channels": "Channels",
       "nav.about": "About",
       "nav.github": "GitHub",
       "lang.label": "Language",
       "hero.kicker": "Critica · micro-company",
+      "hero.geo": "Krasnodar, Russia",
       "hero.title": "Apps that run <span class=\"hl\">locally</span>",
-      "hero.lead": "Privacy by default: your data stays on your computer — no cloud, no accounts, no subscriptions.",
+      "hero.lead": "Privacy by default: your data stays on your computer — no cloud, no accounts, no subscriptions. Beyond apps, we are planning Minecraft mods and our own Minecraft client.",
       "hero.cta.projects": "Browse projects",
       "hero.cta.github": "GitHub profile",
       "hero.m1": "Windows · Linux",
@@ -380,7 +397,10 @@
       "mp.download": "Download",
       "mp.source": "Source code",
       "soon.title": "Coming soon",
-      "soon.desc": "New Critica projects will appear here. Follow updates on GitHub or in the channels.",
+      "soon.desc": "We do more than apps: Minecraft mods and our own Minecraft client are planned.",
+      "soon.mods": "Minecraft mods",
+      "soon.client": "Minecraft client",
+      "soon.plan": "planned",
       "soon.link": "All repositories →",
       "sec.channels.title": "Channels & contact",
       "sec.channels.lead": "Announcements, reviews and project news.",
@@ -388,19 +408,20 @@
       "ch.max.d": "News, announcements and updates",
       "ch.gh.d": "Source code, releases and discussions",
       "sec.about.title": "About the company",
-      "about.text": "Critica is a micro-company building apps that respect your privacy: data stays on your computer and the code is open for inspection. No cloud, no accounts, no subscriptions."
+      "about.text": "Critica is a micro-company from Krasnodar. We build local-first apps that respect your privacy: data stays on your computer and the code is open for inspection. Beyond apps, we are planning Minecraft mods and our own Minecraft client. No cloud, no accounts, no subscriptions."
     },
     "de": {
       "page.title": "MRNerray — Apps, die lokal laufen",
-      "page.desc": "Critica ist ein kleines Unternehmen, das offene lokale Apps entwickelt: MultiPass, ein Passwortmanager für Windows und Linux.",
+      "page.desc": "Critica ist ein kleines Unternehmen aus Krasnodar: lokale Apps (MultiPass), geplant sind Minecraft-Mods und ein eigener Minecraft-Client.",
       "nav.projects": "Projekte",
       "nav.channels": "Kanäle",
       "nav.about": "Über uns",
       "nav.github": "GitHub",
       "lang.label": "Sprache",
       "hero.kicker": "Critica · kleines Unternehmen",
+      "hero.geo": "Krasnodar, Russland",
       "hero.title": "Apps, die <span class=\"hl\">lokal</span> laufen",
-      "hero.lead": "Datenschutz von Anfang an: Ihre Daten bleiben auf Ihrem Computer — ohne Cloud, Konten und Abos.",
+      "hero.lead": "Datenschutz von Anfang an: Ihre Daten bleiben auf Ihrem Computer — ohne Cloud, Konten und Abos. Neben Apps planen wir Minecraft-Mods und einen eigenen Minecraft-Client.",
       "hero.cta.projects": "Projekte ansehen",
       "hero.cta.github": "GitHub-Profil",
       "hero.m1": "Windows · Linux",
@@ -417,7 +438,10 @@
       "mp.download": "Herunterladen",
       "mp.source": "Quellcode",
       "soon.title": "Demnächst",
-      "soon.desc": "Neue Critica-Projekte erscheinen hier. Folgen Sie den Updates auf GitHub oder in den Kanälen.",
+      "soon.desc": "Wir machen mehr als Apps: Geplant sind Minecraft-Mods und ein eigener Minecraft-Client.",
+      "soon.mods": "Minecraft-Mods",
+      "soon.client": "Minecraft-Client",
+      "soon.plan": "geplant",
       "soon.link": "Alle Repositories →",
       "sec.channels.title": "Kanäle & Kontakt",
       "sec.channels.lead": "Ankündigungen, Reviews und Projektnews.",
@@ -425,19 +449,20 @@
       "ch.max.d": "News, Ankündigungen und Updates",
       "ch.gh.d": "Quellcode, Releases und Diskussionen",
       "sec.about.title": "Über das Unternehmen",
-      "about.text": "Critica ist ein kleines Unternehmen, das Apps entwickelt, die Ihre Privatsphäre respektieren: Die Daten bleiben auf Ihrem Computer und der Code ist offen einsehbar. Ohne Cloud, Konten und Abos."
+      "about.text": "Critica ist ein kleines Unternehmen aus Krasnodar. Wir entwickeln lokale Apps, die Ihre Privatsphäre respektieren: Die Daten bleiben auf Ihrem Computer und der Code ist offen einsehbar. Neben Apps sind Minecraft-Mods und ein eigener Minecraft-Client geplant. Ohne Cloud, Konten und Abos."
     },
     "fr": {
       "page.title": "MRNerray — des applications qui fonctionnent en local",
-      "page.desc": "Critica est une petite entreprise qui conçoit des applications locales et libres : MultiPass, un gestionnaire de mots de passe pour Windows et Linux.",
+      "page.desc": "Critica est une petite entreprise de Krasnodar : des applications locales (MultiPass), avec des mods Minecraft et notre propre client Minecraft en projet.",
       "nav.projects": "Projets",
       "nav.channels": "Chaînes",
       "nav.about": "À propos",
       "nav.github": "GitHub",
       "lang.label": "Langue",
       "hero.kicker": "Critica · petite entreprise",
+      "hero.geo": "Krasnodar, Russie",
       "hero.title": "Des applications qui fonctionnent <span class=\"hl\">en local</span>",
-      "hero.lead": "La confidentialité par défaut : vos données restent sur votre ordinateur — sans cloud, sans compte, sans abonnement.",
+      "hero.lead": "La confidentialité par défaut : vos données restent sur votre ordinateur — sans cloud, sans compte, sans abonnement. Outre les applications, nous préparons des mods Minecraft et notre propre client Minecraft.",
       "hero.cta.projects": "Voir les projets",
       "hero.cta.github": "Profil GitHub",
       "hero.m1": "Windows · Linux",
@@ -454,7 +479,10 @@
       "mp.download": "Télécharger",
       "mp.source": "Code source",
       "soon.title": "Bientôt",
-      "soon.desc": "Les nouveaux projets Critica apparaîtront ici. Suivez les mises à jour sur GitHub ou dans les chaînes.",
+      "soon.desc": "Nous faisons plus que des applications : des mods Minecraft et notre propre client Minecraft sont prévus.",
+      "soon.mods": "Mods Minecraft",
+      "soon.client": "Client Minecraft",
+      "soon.plan": "prévu",
       "soon.link": "Tous les dépôts →",
       "sec.channels.title": "Chaînes et contact",
       "sec.channels.lead": "Annonces, revues et actualités des projets.",
@@ -462,19 +490,20 @@
       "ch.max.d": "Actualités, annonces et mises à jour",
       "ch.gh.d": "Code source, versions et discussions",
       "sec.about.title": "À propos de l'entreprise",
-      "about.text": "Critica est une petite entreprise qui conçoit des applications respectueuses de votre vie privée : les données restent sur votre ordinateur et le code est ouvert à l'inspection. Sans cloud, sans compte, sans abonnement."
+      "about.text": "Critica est une petite entreprise de Krasnodar. Nous concevons des applications locales qui respectent votre vie privée : les données restent sur votre ordinateur et le code est ouvert à l'inspection. Outre les applications, des mods Minecraft et notre propre client Minecraft sont prévus. Sans cloud, sans compte, sans abonnement."
     },
     "es": {
       "page.title": "MRNerray — aplicaciones que funcionan en local",
-      "page.desc": "Critica es una microempresa que crea aplicaciones locales y abiertas: MultiPass, un gestor de contraseñas para Windows y Linux.",
+      "page.desc": "Critica es una microempresa de Krasnodar: aplicaciones locales (MultiPass), con mods para Minecraft y nuestro propio cliente de Minecraft en proyecto.",
       "nav.projects": "Proyectos",
       "nav.channels": "Canales",
       "nav.about": "Acerca de",
       "nav.github": "GitHub",
       "lang.label": "Idioma",
       "hero.kicker": "Critica · microempresa",
+      "hero.geo": "Krasnodar, Rusia",
       "hero.title": "Aplicaciones que funcionan <span class=\"hl\">en local</span>",
-      "hero.lead": "Privacidad por defecto: tus datos se quedan en tu ordenador — sin nube, sin cuentas y sin suscripciones.",
+      "hero.lead": "Privacidad por defecto: tus datos se quedan en tu ordenador — sin nube, sin cuentas y sin suscripciones. Además de aplicaciones, planeamos mods para Minecraft y nuestro propio cliente de Minecraft.",
       "hero.cta.projects": "Ver proyectos",
       "hero.cta.github": "Perfil de GitHub",
       "hero.m1": "Windows · Linux",
@@ -491,7 +520,10 @@
       "mp.download": "Descargar",
       "mp.source": "Código fuente",
       "soon.title": "Próximamente",
-      "soon.desc": "Aquí aparecerán los nuevos proyectos de Critica. Sigue las novedades en GitHub o en los canales.",
+      "soon.desc": "Hacemos más que aplicaciones: planeamos mods para Minecraft y nuestro propio cliente de Minecraft.",
+      "soon.mods": "Mods para Minecraft",
+      "soon.client": "Cliente de Minecraft",
+      "soon.plan": "planeado",
       "soon.link": "Todos los repositorios →",
       "sec.channels.title": "Canales y contacto",
       "sec.channels.lead": "Anuncios, reseñas y noticias de los proyectos.",
@@ -499,19 +531,20 @@
       "ch.max.d": "Noticias, anuncios y actualizaciones",
       "ch.gh.d": "Código fuente, versiones y debates",
       "sec.about.title": "Sobre la empresa",
-      "about.text": "Critica es una microempresa que crea aplicaciones que respetan tu privacidad: los datos se quedan en tu ordenador y el código está abierto a revisión. Sin nube, sin cuentas y sin suscripciones."
+      "about.text": "Critica es una microempresa de Krasnodar. Creamos aplicaciones locales que respetan tu privacidad: los datos se quedan en tu ordenador y el código está abierto a revisión. Además de aplicaciones, planeamos mods para Minecraft y nuestro propio cliente de Minecraft. Sin nube, sin cuentas y sin suscripciones."
     },
     "pt": {
       "page.title": "MRNerray — aplicativos que funcionam localmente",
-      "page.desc": "A Critica é uma microempresa que cria aplicativos locais e abertos: MultiPass, um gerenciador de senhas para Windows e Linux.",
+      "page.desc": "A Critica é uma microempresa de Krasnodar: aplicativos locais (MultiPass), com mods para Minecraft e nosso próprio cliente de Minecraft em planos.",
       "nav.projects": "Projetos",
       "nav.channels": "Canais",
       "nav.about": "Sobre",
       "nav.github": "GitHub",
       "lang.label": "Idioma",
       "hero.kicker": "Critica · microempresa",
+      "hero.geo": "Krasnodar, Rússia",
       "hero.title": "Aplicativos que funcionam <span class=\"hl\">localmente</span>",
-      "hero.lead": "Privacidade por padrão: seus dados ficam no seu computador — sem nuvem, sem contas e sem assinaturas.",
+      "hero.lead": "Privacidade por padrão: seus dados ficam no seu computador — sem nuvem, sem contas e sem assinaturas. Além dos aplicativos, planejamos mods para Minecraft e nosso próprio cliente de Minecraft.",
       "hero.cta.projects": "Ver projetos",
       "hero.cta.github": "Perfil no GitHub",
       "hero.m1": "Windows · Linux",
@@ -528,7 +561,10 @@
       "mp.download": "Baixar",
       "mp.source": "Código-fonte",
       "soon.title": "Em breve",
-      "soon.desc": "Novos projetos da Critica aparecerão aqui. Acompanhe as novidades no GitHub ou nos canais.",
+      "soon.desc": "Fazemos mais do que aplicativos: planejamos mods para Minecraft e nosso próprio cliente de Minecraft.",
+      "soon.mods": "Mods para Minecraft",
+      "soon.client": "Cliente de Minecraft",
+      "soon.plan": "planejado",
       "soon.link": "Todos os repositórios →",
       "sec.channels.title": "Canais e contato",
       "sec.channels.lead": "Anúncios, resenhas e novidades dos projetos.",
@@ -536,19 +572,20 @@
       "ch.max.d": "Notícias, anúncios e atualizações",
       "ch.gh.d": "Código-fonte, versões e discussões",
       "sec.about.title": "Sobre a empresa",
-      "about.text": "A Critica é uma microempresa que cria aplicativos que respeitam sua privacidade: os dados ficam no seu computador e o código é aberto para auditoria. Sem nuvem, sem contas e sem assinaturas."
+      "about.text": "A Critica é uma microempresa de Krasnodar. Criamos aplicativos locais que respeitam sua privacidade: os dados ficam no seu computador e o código é aberto para auditoria. Além de aplicativos, planejamos mods para Minecraft e nosso próprio cliente de Minecraft. Sem nuvem, sem contas e sem assinaturas."
     },
     "zh": {
       "page.title": "MRNerray — 本地运行的应用",
-      "page.desc": "Critica 是一家迷你公司，打造开源本地应用：MultiPass，适用于 Windows 和 Linux 的密码管理器。",
+      "page.desc": "Critica 是一家来自克拉斯诺达尔的迷你公司：本地应用（MultiPass），并计划推出 Minecraft 模组和自有 Minecraft 客户端。",
       "nav.projects": "项目",
       "nav.channels": "频道",
       "nav.about": "关于",
       "nav.github": "GitHub",
       "lang.label": "语言",
       "hero.kicker": "Critica · 迷你公司",
+      "hero.geo": "克拉斯诺达尔，俄罗斯",
       "hero.title": "在<span class=\"hl\">本地</span>运行的应用",
-      "hero.lead": "默认保护隐私：数据只保存在你的电脑上——无云端、无账号、无订阅。",
+      "hero.lead": "默认保护隐私：数据只保存在你的电脑上——无云端、无账号、无订阅。除了应用，我们还计划推出 Minecraft 模组和自有 Minecraft 客户端。",
       "hero.cta.projects": "查看项目",
       "hero.cta.github": "GitHub 主页",
       "hero.m1": "Windows · Linux",
@@ -565,7 +602,10 @@
       "mp.download": "下载",
       "mp.source": "源代码",
       "soon.title": "敬请期待",
-      "soon.desc": "Critica 的新项目将在这里发布。欢迎在 GitHub 或频道中关注更新。",
+      "soon.desc": "我们做的不仅是应用：Minecraft 模组和自有 Minecraft 客户端都在计划中。",
+      "soon.mods": "Minecraft 模组",
+      "soon.client": "Minecraft 客户端",
+      "soon.plan": "计划中",
       "soon.link": "全部仓库 →",
       "sec.channels.title": "频道与联系",
       "sec.channels.lead": "项目公告、评测与最新动态。",
@@ -573,19 +613,20 @@
       "ch.max.d": "新闻、公告与更新",
       "ch.gh.d": "源代码、发布版本与讨论",
       "sec.about.title": "关于公司",
-      "about.text": "Critica 是一家迷你公司，打造尊重隐私的应用：数据保存在你的电脑上，代码公开可供审查。无云端、无账号、无订阅。"
+      "about.text": "Critica 是一家来自克拉斯诺达尔的迷你公司。我们打造尊重隐私的本地应用：数据保存在你的电脑上，代码公开可供审查。除了应用，我们还计划推出 Minecraft 模组和自有 Minecraft 客户端。无云端、无账号、无订阅。"
     },
     "ja": {
       "page.title": "MRNerray — ローカルで動くアプリ",
-      "page.desc": "Critica は小さな会社で、オープンなローカルアプリを開発しています：Windows と Linux 向けのパスワードマネージャー MultiPass。",
+      "page.desc": "Critica はクラスノダールの小さな会社です。ローカルアプリ（MultiPass）に加え、Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
       "nav.projects": "プロジェクト",
       "nav.channels": "チャンネル",
       "nav.about": "会社概要",
       "nav.github": "GitHub",
       "lang.label": "言語",
       "hero.kicker": "Critica · 小さな会社",
+      "hero.geo": "ロシア・クラスノダール",
       "hero.title": "<span class=\"hl\">ローカル</span>で動くアプリ",
-      "hero.lead": "プライバシー第一：データはお使いの PC に残ります。クラウドもアカウントもサブスクもありません。",
+      "hero.lead": "プライバシー第一：データはお使いの PC に残ります。クラウドもアカウントもサブスクもありません。アプリに加えて、Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
       "hero.cta.projects": "プロジェクトを見る",
       "hero.cta.github": "GitHub プロフィール",
       "hero.m1": "Windows · Linux",
@@ -602,7 +643,10 @@
       "mp.download": "ダウンロード",
       "mp.source": "ソースコード",
       "soon.title": "近日公開",
-      "soon.desc": "Critica の新しいプロジェクトはここに登場します。GitHub やチャンネルで最新情報をチェックしてください。",
+      "soon.desc": "アプリだけではありません。Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
+      "soon.mods": "Minecraft の Mod",
+      "soon.client": "Minecraft クライアント",
+      "soon.plan": "予定",
       "soon.link": "すべてのリポジトリ →",
       "sec.channels.title": "チャンネルと連絡先",
       "sec.channels.lead": "アナウンス、レビュー、プロジェクトの最新情報。",
@@ -610,9 +654,9 @@
       "ch.max.d": "ニュース、アナウンス、アップデート",
       "ch.gh.d": "ソースコード、リリース、ディスカッション",
       "sec.about.title": "会社について",
-      "about.text": "Critica は小さな会社で、プライバシーを尊重するアプリを作っています。データはお使いの PC に保存され、コードは誰でも確認できます。クラウドもアカウントもサブスクもありません。"
+      "about.text": "Critica はクラスノダールの小さな会社です。プライバシーを尊重するローカルアプリを作っています：データはお使いの PC に保存され、コードは誰でも確認できます。アプリに加えて、Minecraft の Mod と独自の Minecraft クライアントを計画中です。クラウドもアカウントもサブスクもありません。"
     }
-  };
+  };;
   var CODES = ["ru", "en", "de", "fr", "es", "pt", "zh", "ja"];
   var NAMES = {ru: "Русский", en: "English", de: "Deutsch", fr: "Français", es: "Español", pt: "Português", zh: "中文", ja: "日本語"};
   var cur = "ru";
