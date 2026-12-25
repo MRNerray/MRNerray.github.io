@@ -51,6 +51,7 @@
   .btn-ghost{border-color:var(--border-hi); color:var(--text)}
   .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
   .btn-sm{padding:8px 13px; font-size:13.5px; border-radius:10px}
+  .nav-toggle{display:none}
 
   /* language menu */
   .lang{position:relative}
@@ -99,7 +100,8 @@
   .sec{padding:64px 0 0}
   h2{font-size:clamp(26px, 3.2vw, 38px); letter-spacing:-.025em; margin:0 0 10px; font-weight:800}
   .sec-lead{color:var(--muted); margin:0 0 26px; max-width:60ch; font-size:16.5px}
-  .cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; align-items:start}
+  .cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; align-items:stretch}
+  .cards-col{display:grid; gap:20px; align-content:start; align-items:stretch}
   .card{background:linear-gradient(180deg, var(--surface-2), var(--surface));
     border:1px solid var(--border); border-radius:22px; padding:26px;
     box-shadow:0 30px 80px -40px rgba(0,0,0,.8); transition:border-color .25s, transform .2s}
@@ -123,7 +125,8 @@
   .feats li{position:relative; padding-left:20px; color:var(--muted); font-size:14.5px}
   .feats li::before{content:""; position:absolute; left:2px; top:.52em; width:7px; height:7px; border-radius:50%;
     background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
-  .proj-links{display:flex; flex-wrap:wrap; gap:10px}
+  .card.proj{display:flex; flex-direction:column}
+  .proj-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:auto}
   .soon{display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
     border-style:dashed; border-color:var(--border-hi); background:transparent; box-shadow:none}
   .soon-ico{width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
@@ -168,7 +171,17 @@
     .chans{grid-template-columns:1fr}
   }
   @media (max-width:760px){
-    .nav-links{display:none}
+    .nav-links{display:none; position:absolute; top:100%; left:0; right:0; margin:0; flex-direction:column; gap:0;
+      font-size:16px; background:var(--surface); border-bottom:1px solid var(--border);
+      box-shadow:0 24px 50px -20px rgba(0,0,0,.85); z-index:30}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 20px}
+    .nav-links a + a{border-top:1px solid var(--border)}
+    .nav-links a:hover{color:var(--text); background:var(--surface-2)}
+    .lang{margin-left:auto}
+    .nav-toggle{display:inline-flex}
+    .nav-in > a.btn span{display:none}
+    .nav-in > a.btn{padding:8px 9px}
     .brand small{display:none}
     .nav-in{gap:10px}
     .hero{padding:72px 0 48px}
@@ -191,13 +204,13 @@
       <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M20 46V24l12 11 12-11v22" fill="none" stroke="#0B0B10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>MRNerray</span><small>Critica</small>
     </a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#projects" data-i18n="nav.projects">Проекты</a>
       <a href="#channels" data-i18n="nav.channels">Каналы</a>
       <a href="#about" data-i18n="nav.about">О компании</a>
     </div>
     <div class="lang">
-      <button class="btn btn-ghost btn-sm lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Язык">
+      <button class="btn btn-ghost btn-sm lang-btn" id="langBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Язык" aria-controls="langMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
         <span id="langCur">RU</span>
       </button>
@@ -207,6 +220,9 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2.02c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.24 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
       <span data-i18n="nav.github">GitHub</span>
     </a>
+    <button class="nav-toggle btn btn-ghost btn-sm" id="navToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -304,28 +320,30 @@
           <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/ItemGuide" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
         </div>
       </article>
-      <article class="card launcher">
-        <div class="proj-top">
-          <div class="proj-ico launcher-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4M12 11v10"/></svg>
+      <div class="cards-col">
+        <article class="card launcher">
+          <div class="proj-top">
+            <div class="proj-ico launcher-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4M12 11v10"/></svg>
+            </div>
+            <div>
+              <h3>MRNerray Launcher</h3>
+              <span class="badge dev" data-i18n="launcher.status">в разработке</span>
+            </div>
           </div>
-          <div>
-            <h3>MRNerray Launcher</h3>
-            <span class="badge dev" data-i18n="launcher.status">в разработке</span>
+        </article>
+        <article class="card soon">
+          <div class="soon-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </div>
-        </div>
-      </article>
-      <article class="card soon">
-        <div class="soon-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        </div>
-        <h3 data-i18n="soon.title">Скоро здесь</h3>
-        <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — собственный клиент Minecraft.</p>
-        <ul class="plans">
-          <li><span data-i18n="soon.client">Клиент Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
-        </ul>
-        <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
-      </article>
+          <h3 data-i18n="soon.title">Скоро здесь</h3>
+          <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — собственный клиент Minecraft.</p>
+          <ul class="plans">
+            <li><span data-i18n="soon.client">Клиент Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
+          </ul>
+          <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -368,7 +386,7 @@
       </div>
       <div>
         <h2 data-i18n="sec.about.title">О компании</h2>
-        <p data-i18n="about.text">Critica — мини-компания из Краснодара. Делаем локальные приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Помимо приложений, в планах — моды для Minecraft и собственный клиент Minecraft.</p>
+        <p data-i18n="about.text">Critica — мини-компания из Краснодара. Делаем локальные приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Помимо приложений, мы выпускаем мод ItemGuide для Minecraft, а в планах — собственный клиент Minecraft.</p>
       </div>
     </div>
   </div>
@@ -398,6 +416,7 @@
       "nav.projects": "Проекты",
       "nav.channels": "Каналы",
       "nav.about": "О компании",
+      "nav.menu": "Меню",
       "nav.github": "GitHub",
       "lang.label": "Язык",
       "hero.kicker": "Critica · мини-компания",
@@ -440,7 +459,7 @@
       "ch.max.d": "Новости, анонсы и обновления",
       "ch.gh.d": "Исходный код, релизы и обсуждения",
       "sec.about.title": "О компании",
-      "about.text": "Critica — мини-компания из Краснодара. Делаем локальные приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Помимо приложений, в планах — моды для Minecraft и собственный клиент Minecraft."
+      "about.text": "Critica — мини-компания из Краснодара. Делаем локальные приложения, уважающие вашу приватность: данные хранятся на вашем компьютере, а код открыт для проверки. Помимо приложений, мы выпускаем мод ItemGuide для Minecraft, а в планах — собственный клиент Minecraft."
     },
     "en": {
       "page.title": "MRNerray — local-first apps",
@@ -448,6 +467,7 @@
       "nav.projects": "Projects",
       "nav.channels": "Channels",
       "nav.about": "About",
+      "nav.menu": "Menu",
       "nav.github": "GitHub",
       "lang.label": "Language",
       "hero.kicker": "Critica · micro-company",
@@ -490,7 +510,7 @@
       "ch.max.d": "News, announcements and updates",
       "ch.gh.d": "Source code, releases and discussions",
       "sec.about.title": "About the company",
-      "about.text": "Critica is a micro-company from Krasnodar. We build local-first apps that respect your privacy: data stays on your computer and the code is open for inspection. Beyond apps, we are planning Minecraft mods and our own Minecraft client."
+      "about.text": "Critica is a micro-company from Krasnodar. We build local-first apps that respect your privacy: data stays on your computer and the code is open for inspection. Beyond apps, we make the ItemGuide mod for Minecraft and are planning our own Minecraft client."
     },
     "de": {
       "page.title": "MRNerray — Apps, die lokal laufen",
@@ -498,6 +518,7 @@
       "nav.projects": "Projekte",
       "nav.channels": "Kanäle",
       "nav.about": "Über uns",
+      "nav.menu": "Menü",
       "nav.github": "GitHub",
       "lang.label": "Sprache",
       "hero.kicker": "Critica · kleines Unternehmen",
@@ -540,7 +561,7 @@
       "ch.max.d": "News, Ankündigungen und Updates",
       "ch.gh.d": "Quellcode, Releases und Diskussionen",
       "sec.about.title": "Über das Unternehmen",
-      "about.text": "Critica ist ein kleines Unternehmen aus Krasnodar. Wir entwickeln lokale Apps, die Ihre Privatsphäre respektieren: Die Daten bleiben auf Ihrem Computer und der Code ist offen einsehbar. Neben Apps sind Minecraft-Mods und ein eigener Minecraft-Client geplant."
+      "about.text": "Critica ist ein kleines Unternehmen aus Krasnodar. Wir entwickeln lokale Apps, die Ihre Privatsphäre respektieren: Die Daten bleiben auf Ihrem Computer und der Code ist offen einsehbar. Neben Apps entwickeln wir den ItemGuide-Mod für Minecraft und planen einen eigenen Minecraft-Client."
     },
     "fr": {
       "page.title": "MRNerray — des applications qui fonctionnent en local",
@@ -548,6 +569,7 @@
       "nav.projects": "Projets",
       "nav.channels": "Chaînes",
       "nav.about": "À propos",
+      "nav.menu": "Menu",
       "nav.github": "GitHub",
       "lang.label": "Langue",
       "hero.kicker": "Critica · petite entreprise",
@@ -590,7 +612,7 @@
       "ch.max.d": "Actualités, annonces et mises à jour",
       "ch.gh.d": "Code source, versions et discussions",
       "sec.about.title": "À propos de l'entreprise",
-      "about.text": "Critica est une petite entreprise de Krasnodar. Nous concevons des applications locales qui respectent votre vie privée : les données restent sur votre ordinateur et le code est ouvert à l'inspection. Outre les applications, des mods Minecraft et notre propre client Minecraft sont prévus."
+      "about.text": "Critica est une petite entreprise de Krasnodar. Nous concevons des applications locales qui respectent votre vie privée : les données restent sur votre ordinateur et le code est ouvert à l'inspection. Outre les applications, nous développons le mod ItemGuide pour Minecraft et préparons notre propre client Minecraft."
     },
     "es": {
       "page.title": "MRNerray — aplicaciones que funcionan en local",
@@ -598,6 +620,7 @@
       "nav.projects": "Proyectos",
       "nav.channels": "Canales",
       "nav.about": "Acerca de",
+      "nav.menu": "Menú",
       "nav.github": "GitHub",
       "lang.label": "Idioma",
       "hero.kicker": "Critica · microempresa",
@@ -640,7 +663,7 @@
       "ch.max.d": "Noticias, anuncios y actualizaciones",
       "ch.gh.d": "Código fuente, versiones y debates",
       "sec.about.title": "Sobre la empresa",
-      "about.text": "Critica es una microempresa de Krasnodar. Creamos aplicaciones locales que respetan tu privacidad: los datos se quedan en tu ordenador y el código está abierto a revisión. Además de aplicaciones, planeamos mods para Minecraft y nuestro propio cliente de Minecraft."
+      "about.text": "Critica es una microempresa de Krasnodar. Creamos aplicaciones locales que respetan tu privacidad: los datos se quedan en tu ordenador y el código está abierto a revisión. Además de aplicaciones, hacemos el mod ItemGuide para Minecraft y planeamos nuestro propio cliente de Minecraft."
     },
     "pt": {
       "page.title": "MRNerray — aplicativos que funcionam localmente",
@@ -648,6 +671,7 @@
       "nav.projects": "Projetos",
       "nav.channels": "Canais",
       "nav.about": "Sobre",
+      "nav.menu": "Menu",
       "nav.github": "GitHub",
       "lang.label": "Idioma",
       "hero.kicker": "Critica · microempresa",
@@ -690,7 +714,7 @@
       "ch.max.d": "Notícias, anúncios e atualizações",
       "ch.gh.d": "Código-fonte, versões e discussões",
       "sec.about.title": "Sobre a empresa",
-      "about.text": "A Critica é uma microempresa de Krasnodar. Criamos aplicativos locais que respeitam sua privacidade: os dados ficam no seu computador e o código é aberto para auditoria. Além de aplicativos, planejamos mods para Minecraft e nosso próprio cliente de Minecraft."
+      "about.text": "A Critica é uma microempresa de Krasnodar. Criamos aplicativos locais que respeitam sua privacidade: os dados ficam no seu computador e o código é aberto para auditoria. Além de aplicativos, fazemos o mod ItemGuide para Minecraft e planejamos nosso próprio cliente de Minecraft."
     },
     "zh": {
       "page.title": "MRNerray — 本地运行的应用",
@@ -698,6 +722,7 @@
       "nav.projects": "项目",
       "nav.channels": "频道",
       "nav.about": "关于",
+      "nav.menu": "菜单",
       "nav.github": "GitHub",
       "lang.label": "语言",
       "hero.kicker": "Critica · 迷你公司",
@@ -740,7 +765,7 @@
       "ch.max.d": "新闻、公告与更新",
       "ch.gh.d": "源代码、发布版本与讨论",
       "sec.about.title": "关于公司",
-      "about.text": "Critica 是一家来自克拉斯诺达尔的迷你公司。我们打造尊重隐私的本地应用：数据保存在你的电脑上，代码公开可供审查。除了应用，我们还计划推出 Minecraft 模组和自有 Minecraft 客户端。"
+      "about.text": "Critica 是一家来自克拉斯诺达尔的迷你公司。我们打造尊重隐私的本地应用：数据保存在你的电脑上，代码公开可供审查。除了应用，我们还制作 Minecraft 模组 ItemGuide，并计划推出自有 Minecraft 客户端。"
     },
     "ja": {
       "page.title": "MRNerray — ローカルで動くアプリ",
@@ -748,6 +773,7 @@
       "nav.projects": "プロジェクト",
       "nav.channels": "チャンネル",
       "nav.about": "会社概要",
+      "nav.menu": "メニュー",
       "nav.github": "GitHub",
       "lang.label": "言語",
       "hero.kicker": "Critica · 小さな会社",
@@ -790,9 +816,9 @@
       "ch.max.d": "ニュース、アナウンス、アップデート",
       "ch.gh.d": "ソースコード、リリース、ディスカッション",
       "sec.about.title": "会社について",
-      "about.text": "Critica はクラスノダールの小さな会社です。プライバシーを尊重するローカルアプリを作っています：データはお使いの PC に保存され、コードは誰でも確認できます。アプリに加えて、Minecraft の Mod と独自の Minecraft クライアントを計画中です。"
+      "about.text": "Critica はクラスノダールの小さな会社です。プライバシーを尊重するローカルアプリを作っています：データはお使いの PC に保存され、コードは誰でも確認できます。アプリに加えて、Minecraft の Mod「ItemGuide」を作り、独自の Minecraft クライアントを計画中です。"
     }
-  };;;;;;
+  };
   var CODES = ["ru", "en", "de", "fr", "es", "pt", "zh", "ja"];
   var NAMES = {ru: "Русский", en: "English", de: "Deutsch", fr: "Français", es: "Español", pt: "Português", zh: "中文", ja: "日本語"};
   var cur = "ru";
@@ -827,6 +853,7 @@
       b.setAttribute("aria-checked", b.getAttribute("data-lang") === lg ? "true" : "false");
     });
     btn.setAttribute("aria-label", t("lang.label"));
+    if (navToggle) navToggle.setAttribute("aria-label", t("nav.menu"));
     curEl.textContent = lg.toUpperCase();
     try { localStorage.setItem("mrnerray-lang", lg); } catch (e) {}
   }
@@ -862,6 +889,38 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !menu.hidden) { closeMenu(); btn.focus(); }
   });
+
+  menu.addEventListener("keydown", function (e) {
+    var items = Array.prototype.slice.call(menu.querySelectorAll("button"));
+    var i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1 + items.length) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+  });
+
+  var navToggle = document.getElementById("navToggle");
+  var navLinks = document.getElementById("navLinks");
+
+  function setNav(open) {
+    if (!navToggle || !navLinks) return;
+    navLinks.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      setNav(!navLinks.classList.contains("open"));
+    });
+    navLinks.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { setNav(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (navLinks.classList.contains("open") && !e.target.closest(".nav")) setNav(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) { setNav(false); navToggle.focus(); }
+    });
+  }
 
   var saved = null;
   try { saved = localStorage.getItem("mrnerray-lang"); } catch (e) {}
