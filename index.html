@@ -99,9 +99,7 @@
   .sec{padding:64px 0 0}
   h2{font-size:clamp(26px, 3.2vw, 38px); letter-spacing:-.025em; margin:0 0 10px; font-weight:800}
   .sec-lead{color:var(--muted); margin:0 0 26px; max-width:60ch; font-size:16.5px}
-  .cards{display:grid; grid-template-columns:1.5fr 1fr; gap:20px}
-  .side-col{display:flex; flex-direction:column; gap:20px}
-  .side-col .soon{flex:1}
+  .cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; align-items:start}
   .card{background:linear-gradient(180deg, var(--surface-2), var(--surface));
     border:1px solid var(--border); border-radius:22px; padding:26px;
     box-shadow:0 30px 80px -40px rgba(0,0,0,.8); transition:border-color .25s, transform .2s}
@@ -112,6 +110,8 @@
   .proj-ico svg{width:28px; height:28px}
   .launcher-ico{background:linear-gradient(135deg, #34D399, #22D3EE); box-shadow:0 12px 30px -12px #34D399}
   .launcher .proj-top{margin-bottom:0}
+  .nl-ico{background:linear-gradient(135deg, #FCD34D, #F59E0B); box-shadow:0 12px 30px -12px #F59E0B}
+  .nl .feats{margin-bottom:0}
   h3{margin:0; font-size:24px; letter-spacing:-.02em}
   .badge{display:inline-block; margin-top:5px; font-size:12.5px; color:var(--muted);
     border:1px solid var(--border); border-radius:999px; padding:2px 10px; background:var(--input)}
@@ -258,7 +258,24 @@
           <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/MultiPass" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
         </div>
       </article>
-      <div class="side-col">
+      <article class="card proj nl">
+        <div class="proj-top">
+          <div class="proj-ico nl-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h8M16 6h4M4 12h3M12 12h8M4 18h8M17 18h3"/><circle cx="14" cy="6" r="2"/><circle cx="9.5" cy="12" r="2"/><circle cx="14.5" cy="18" r="2"/></svg>
+          </div>
+          <div>
+            <h3>Наладчик</h3>
+            <span class="badge">v1.3.0 · Windows · MIT</span>
+          </div>
+        </div>
+        <p class="proj-desc" data-i18n="nl.desc">«Наладчик» — помощник по компьютеру для Windows: показывает комплектующие и датчики, управляет процессами, ускоряет игры и настраивает систему обратимыми твиками.</p>
+        <ul class="feats">
+          <li data-i18n="nl.f1">Система и процессы: живые графики CPU, ОЗУ и видеокарты, комплектующие, приостановка и завершение процессов</li>
+          <li data-i18n="nl.f2">Турбо-режим (Ctrl+Alt+T): пауза фоновых процессов, план питания «Максимальная производительность» и очистка ОЗУ</li>
+          <li data-i18n="nl.f3">29 обратимых твиков Windows: игры, интерфейс, система, конфиденциальность</li>
+          <li data-i18n="nl.f4">Автозагрузка, очистка временных файлов и кэшей, тест процессора, отчёт о системе; установщик и портативная версия</li>
+        </ul>
+      </article>
       <article class="card launcher">
         <div class="proj-top">
           <div class="proj-ico launcher-ico">
@@ -282,7 +299,6 @@
         </ul>
         <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
       </article>
-      </div>
     </div>
   </div>
 </section>
@@ -374,6 +390,11 @@
       "mp.site": "Сайт проекта",
       "mp.download": "Скачать",
       "mp.source": "Исходный код",
+      "nl.desc": "«Наладчик» — помощник по компьютеру для Windows: показывает комплектующие и датчики, управляет процессами, ускоряет игры и настраивает систему обратимыми твиками.",
+      "nl.f1": "Система и процессы: живые графики CPU, ОЗУ и видеокарты, комплектующие, приостановка и завершение процессов",
+      "nl.f2": "Турбо-режим (Ctrl+Alt+T): пауза фоновых процессов, план питания «Максимальная производительность» и очистка ОЗУ",
+      "nl.f3": "29 обратимых твиков Windows: игры, интерфейс, система, конфиденциальность",
+      "nl.f4": "Автозагрузка, очистка временных файлов и кэшей, тест процессора, отчёт о системе; установщик и портативная версия",
       "soon.title": "Скоро здесь",
       "soon.desc": "Мы делаем не только приложения: в планах — моды для Minecraft и собственный клиент Minecraft.",
       "soon.mods": "Моды для Minecraft",
@@ -416,6 +437,11 @@
       "mp.site": "Project site",
       "mp.download": "Download",
       "mp.source": "Source code",
+      "nl.desc": "Naladchik is a Windows PC assistant: it shows hardware and sensors, manages processes, boosts games and tunes the system with reversible tweaks.",
+      "nl.f1": "System and processes: live CPU, RAM and GPU graphs, hardware details, process pause and terminate",
+      "nl.f2": "Turbo mode (Ctrl+Alt+T): pauses background processes, switches to the High Performance power plan and cleans RAM",
+      "nl.f3": "29 reversible Windows tweaks: gaming, interface, system, privacy",
+      "nl.f4": "Startup manager, temp and cache cleanup, CPU benchmark, system report; installer and portable version",
       "soon.title": "Coming soon",
       "soon.desc": "We do more than apps: Minecraft mods and our own Minecraft client are planned.",
       "soon.mods": "Minecraft mods",
@@ -458,6 +484,11 @@
       "mp.site": "Projektseite",
       "mp.download": "Herunterladen",
       "mp.source": "Quellcode",
+      "nl.desc": "Naladchik ist ein PC-Assistent für Windows: zeigt Hardware und Sensoren, verwaltet Prozesse, beschleunigt Spiele und optimiert das System mit umkehrbaren Tweaks.",
+      "nl.f1": "System und Prozesse: Live-Diagramme für CPU, RAM und GPU, Hardware-Details, Anhalten und Beenden von Prozessen",
+      "nl.f2": "Turbo-Modus (Ctrl+Alt+T): pausiert Hintergrundprozesse, wechselt auf den Energiesparplan „Höchstleistung“ und leert den RAM",
+      "nl.f3": "29 umkehrbare Windows-Tweaks: Spiele, Oberfläche, System, Datenschutz",
+      "nl.f4": "Autostart, Bereinigung von Temp-Dateien und Caches, CPU-Test, Systembericht; Installer und portable Version",
       "soon.title": "Demnächst",
       "soon.desc": "Wir machen mehr als Apps: Geplant sind Minecraft-Mods und ein eigener Minecraft-Client.",
       "soon.mods": "Minecraft-Mods",
@@ -500,6 +531,11 @@
       "mp.site": "Site du projet",
       "mp.download": "Télécharger",
       "mp.source": "Code source",
+      "nl.desc": "Naladchik est un assistant PC pour Windows : affiche le matériel et les capteurs, gère les processus, accélère les jeux et optimise le système avec des réglages réversibles.",
+      "nl.f1": "Système et processus : graphiques en direct du CPU, de la RAM et du GPU, détails du matériel, suspension et arrêt des processus",
+      "nl.f2": "Mode Turbo (Ctrl+Alt+T) : met en pause les processus d'arrière-plan, passe au plan d'alimentation « Performances élevées » et vide la RAM",
+      "nl.f3": "29 réglages Windows réversibles : jeux, interface, système, confidentialité",
+      "nl.f4": "Démarrage, nettoyage des fichiers temporaires et caches, test du processeur, rapport système ; installateur et version portable",
       "soon.title": "Bientôt",
       "soon.desc": "Nous faisons plus que des applications : des mods Minecraft et notre propre client Minecraft sont prévus.",
       "soon.mods": "Mods Minecraft",
@@ -542,6 +578,11 @@
       "mp.site": "Sitio del proyecto",
       "mp.download": "Descargar",
       "mp.source": "Código fuente",
+      "nl.desc": "Naladchik es un asistente de PC para Windows: muestra el hardware y los sensores, gestiona procesos, acelera los juegos y ajusta el sistema con cambios reversibles.",
+      "nl.f1": "Sistema y procesos: gráficos en vivo de CPU, RAM y GPU, detalles del hardware, pausa y cierre de procesos",
+      "nl.f2": "Modo Turbo (Ctrl+Alt+T): pausa los procesos en segundo plano, cambia al plan de energía «Alto rendimiento» y limpia la RAM",
+      "nl.f3": "29 ajustes reversibles de Windows: juegos, interfaz, sistema, privacidad",
+      "nl.f4": "Inicio automático, limpieza de archivos temporales y cachés, test de CPU, informe del sistema; instalador y versión portátil",
       "soon.title": "Próximamente",
       "soon.desc": "Hacemos más que aplicaciones: planeamos mods para Minecraft y nuestro propio cliente de Minecraft.",
       "soon.mods": "Mods para Minecraft",
@@ -584,6 +625,11 @@
       "mp.site": "Site do projeto",
       "mp.download": "Baixar",
       "mp.source": "Código-fonte",
+      "nl.desc": "Naladchik é um assistente de PC para Windows: mostra o hardware e os sensores, gerencia processos, acelera os jogos e ajusta o sistema com tweaks reversíveis.",
+      "nl.f1": "Sistema e processos: gráficos ao vivo de CPU, RAM e GPU, detalhes do hardware, pausa e encerramento de processos",
+      "nl.f2": "Modo Turbo (Ctrl+Alt+T): pausa os processos em segundo plano, muda para o plano de energia «Alto desempenho» e limpa a RAM",
+      "nl.f3": "29 ajustes reversíveis do Windows: jogos, interface, sistema, privacidade",
+      "nl.f4": "Inicialização, limpeza de arquivos temporários e caches, teste de CPU, relatório do sistema; instalador e versão portátil",
       "soon.title": "Em breve",
       "soon.desc": "Fazemos mais do que aplicativos: planejamos mods para Minecraft e nosso próprio cliente de Minecraft.",
       "soon.mods": "Mods para Minecraft",
@@ -626,6 +672,11 @@
       "mp.site": "项目网站",
       "mp.download": "下载",
       "mp.source": "源代码",
+      "nl.desc": "Naladchik 是一款 Windows 电脑助手：显示硬件和传感器数据、管理进程、加速游戏，并通过可逆的调整项优化系统。",
+      "nl.f1": "系统与进程：CPU、内存和显卡实时图表，硬件详情，进程暂停与结束",
+      "nl.f2": "涡轮模式 (Ctrl+Alt+T)：暂停后台进程、切换至“高性能”电源计划并清理内存",
+      "nl.f3": "29 项可逆的 Windows 调整：游戏、界面、系统、隐私",
+      "nl.f4": "启动项管理、临时文件和缓存清理、CPU 测试、系统报告；安装程序与便携版",
       "soon.title": "敬请期待",
       "soon.desc": "我们做的不仅是应用：Minecraft 模组和自有 Minecraft 客户端都在计划中。",
       "soon.mods": "Minecraft 模组",
@@ -668,6 +719,11 @@
       "mp.site": "プロジェクトサイト",
       "mp.download": "ダウンロード",
       "mp.source": "ソースコード",
+      "nl.desc": "Naladchik は Windows 向けの PC アシスタント：ハードウェアとセンサーを表示し、プロセスを管理し、ゲームを高速化し、元に戻せる調整項目でシステムを最適化します。",
+      "nl.f1": "システムとプロセス：CPU・メモリ・GPU のリアルタイム グラフ、ハードウェア情報、プロセスの一時停止と終了",
+      "nl.f2": "ターボ モード (Ctrl+Alt+T)：バックグラウンド プロセスを一時停止し、「高パフォーマンス」電源プランに切り替え、メモリを解放",
+      "nl.f3": "29 個の元に戻せる Windows 調整：ゲーム、インターフェース、システム、プライバシー",
+      "nl.f4": "スタートアップ管理、一時ファイルとキャッシュの削除、CPU テスト、システム レポート；インストーラーとポータブル版",
       "soon.title": "近日公開",
       "soon.desc": "アプリだけではありません。Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
       "soon.mods": "Minecraft の Mod",
@@ -683,7 +739,7 @@
       "sec.about.title": "会社について",
       "about.text": "Critica はクラスノダールの小さな会社です。プライバシーを尊重するローカルアプリを作っています：データはお使いの PC に保存され、コードは誰でも確認できます。アプリに加えて、Minecraft の Mod と独自の Minecraft クライアントを計画中です。クラウドもアカウントもサブスクもありません。"
     }
-  };;;
+  };;;;
   var CODES = ["ru", "en", "de", "fr", "es", "pt", "zh", "ja"];
   var NAMES = {ru: "Русский", en: "English", de: "Deutsch", fr: "Français", es: "Español", pt: "Português", zh: "中文", ja: "日本語"};
   var cur = "ru";
