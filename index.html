@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRNerray — Critica</title>
-<meta name="description" content="Critica — мини-компания из Краснодара: локальные приложения (MultiPass), моды для Minecraft и собственный клиент Minecraft в планах.">
+<meta name="description" content="Critica — мини-компания из Краснодара: локальные приложения (MultiPass, «Наладчик»), мод ItemGuide для Minecraft и собственный клиент Minecraft в планах.">
 <meta name="theme-color" content="#0B0B10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23A78BFA'/%3E%3Cpath d='M20 46V24l12 11 12-11v22' fill='none' stroke='%230B0B10' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -111,6 +111,7 @@
   .launcher-ico{background:linear-gradient(135deg, #34D399, #22D3EE); box-shadow:0 12px 30px -12px #34D399}
   .launcher .proj-top{margin-bottom:0}
   .nl-ico{background:linear-gradient(135deg, #FCD34D, #F59E0B); box-shadow:0 12px 30px -12px #F59E0B}
+  .ig-ico{background:linear-gradient(135deg, #7BC96F, #B7E86E); box-shadow:0 12px 30px -12px #7BC96F}
   h3{margin:0; font-size:24px; letter-spacing:-.02em}
   .badge{display:inline-block; margin-top:5px; font-size:12.5px; color:var(--muted);
     border:1px solid var(--border); border-radius:999px; padding:2px 10px; background:var(--input)}
@@ -214,7 +215,7 @@
     <div class="hero-in">
       <span class="kicker"><i></i><span data-i18n="hero.kicker">Critica · мини-компания</span></span>
       <h1 data-i18n-html="hero.title">Приложения, которые работают <span class="hl">локально</span></h1>
-      <p class="lead" data-i18n="hero.lead">Приватность по умолчанию: данные остаются на вашем компьютере. Помимо приложений, мы планируем моды для Minecraft и собственный клиент Minecraft.</p>
+      <p class="lead" data-i18n="hero.lead">Приватность по умолчанию: данные остаются на вашем компьютере. Помимо приложений, мы делаем мод ItemGuide для Minecraft и планируем собственный клиент Minecraft.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projects" data-i18n="hero.cta.projects">Смотреть проекты</a>
         <a class="btn btn-ghost" href="https://github.com/MRNerray" target="_blank" rel="noopener" data-i18n="hero.cta.github">Профиль на GitHub</a>
@@ -280,6 +281,29 @@
           <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/Naladchik" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
         </div>
       </article>
+      <article class="card proj ig">
+        <div class="proj-top">
+          <div class="proj-ico ig-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6M9 11h4"/></svg>
+          </div>
+          <div>
+            <h3>ItemGuide</h3>
+            <span class="badge">v0.6.0 · Minecraft 1.20 · Fabric · MIT</span>
+          </div>
+        </div>
+        <p class="proj-desc" data-i18n="ig.desc">ItemGuide — мод для Minecraft Java Edition 1.20 на Fabric: справочник предметов и рецептов, помощник новичка с достижениями и плавающий островок с координатами и FPS.</p>
+        <ul class="feats">
+          <li data-i18n="ig.f1">Справочник (F8): все предметы и блоки, характеристики, творческие вкладки, рецепты и способ крафта</li>
+          <li data-i18n="ig.f2">Помощник новичка (F7, F9): 14 шагов для первого мира с подсказками и деревом достижений</li>
+          <li data-i18n="ig.f3">Островок (F6): голова игрока, координаты и FPS в компактной панели liquid glass</li>
+          <li data-i18n="ig.f4">Русский и английский язык, клавиши переназначаются в «Управление → ItemGuide»</li>
+        </ul>
+        <div class="proj-links">
+          <a class="btn btn-primary btn-sm" href="https://mrnerray.github.io/ItemGuide/" data-i18n="mp.site">Сайт проекта</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/ItemGuide/releases/latest/download/itemguide-0.6.0.jar" target="_blank" rel="noopener" data-i18n="mp.download">Скачать</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/ItemGuide" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
+        </div>
+      </article>
       <article class="card launcher">
         <div class="proj-top">
           <div class="proj-ico launcher-ico">
@@ -296,9 +320,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <h3 data-i18n="soon.title">Скоро здесь</h3>
-        <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — моды для Minecraft и собственный клиент Minecraft.</p>
+        <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — собственный клиент Minecraft.</p>
         <ul class="plans">
-          <li><span data-i18n="soon.mods">Моды для Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
           <li><span data-i18n="soon.client">Клиент Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
         </ul>
         <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
@@ -358,7 +381,9 @@
     <span>
       <a href="#projects" data-i18n="nav.projects">Проекты</a> ·
       <a href="https://github.com/MRNerray" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://mrnerray.github.io/MultiPass/">MultiPass</a>
+      <a href="https://mrnerray.github.io/MultiPass/">MultiPass</a> ·
+      <a href="https://mrnerray.github.io/Naladchik/">Наладчик</a> ·
+      <a href="https://mrnerray.github.io/ItemGuide/">ItemGuide</a>
     </span>
   </div>
 </footer>
@@ -369,7 +394,7 @@
   var L = {
     "ru": {
       "page.title": "MRNerray — приложения, которые работают локально",
-      "page.desc": "Critica — мини-компания из Краснодара: локальные приложения (MultiPass), моды для Minecraft и собственный клиент Minecraft в планах.",
+      "page.desc": "Critica — мини-компания из Краснодара: локальные приложения (MultiPass, «Наладчик»), мод ItemGuide для Minecraft и собственный клиент Minecraft в планах.",
       "nav.projects": "Проекты",
       "nav.channels": "Каналы",
       "nav.about": "О компании",
@@ -378,7 +403,7 @@
       "hero.kicker": "Critica · мини-компания",
       "hero.geo": "Краснодар, Россия",
       "hero.title": "Приложения, которые работают <span class=\"hl\">локально</span>",
-      "hero.lead": "Приватность по умолчанию: данные остаются на вашем компьютере. Помимо приложений, мы планируем моды для Minecraft и собственный клиент Minecraft.",
+      "hero.lead": "Приватность по умолчанию: данные остаются на вашем компьютере. Помимо приложений, мы делаем мод ItemGuide для Minecraft и планируем собственный клиент Minecraft.",
       "hero.cta.projects": "Смотреть проекты",
       "hero.cta.github": "Профиль на GitHub",
       "hero.m1": "Windows · Linux",
@@ -398,9 +423,13 @@
       "nl.f2": "Турбо-режим (Ctrl+Alt+T): пауза фоновых процессов, план питания «Максимальная производительность» и очистка ОЗУ",
       "nl.f3": "29 обратимых твиков Windows: игры, интерфейс, система, конфиденциальность",
       "nl.f4": "Автозагрузка, очистка временных файлов и кэшей, тест процессора, отчёт о системе; установщик и портативная версия",
+      "ig.desc": "ItemGuide — мод для Minecraft Java Edition 1.20 на Fabric: справочник предметов и рецептов, помощник новичка с достижениями и плавающий островок с координатами и FPS.",
+      "ig.f1": "Справочник (F8): все предметы и блоки, характеристики, творческие вкладки, рецепты и способ крафта",
+      "ig.f2": "Помощник новичка (F7, F9): 14 шагов для первого мира с подсказками и деревом достижений",
+      "ig.f3": "Островок (F6): голова игрока, координаты и FPS в компактной панели liquid glass",
+      "ig.f4": "Русский и английский язык, клавиши переназначаются в «Управление → ItemGuide»",
       "soon.title": "Скоро здесь",
-      "soon.desc": "Мы делаем не только приложения: в планах — моды для Minecraft и собственный клиент Minecraft.",
-      "soon.mods": "Моды для Minecraft",
+      "soon.desc": "Мы делаем не только приложения: в планах — собственный клиент Minecraft.",
       "soon.client": "Клиент Minecraft",
       "soon.plan": "планируется",
       "launcher.status": "в разработке",
@@ -415,7 +444,7 @@
     },
     "en": {
       "page.title": "MRNerray — local-first apps",
-      "page.desc": "Critica is a micro-company from Krasnodar: local-first apps (MultiPass), with Minecraft mods and our own Minecraft client planned.",
+      "page.desc": "Critica is a micro-company from Krasnodar: local-first apps (MultiPass, Naladchik), the ItemGuide mod for Minecraft, with our own Minecraft client planned.",
       "nav.projects": "Projects",
       "nav.channels": "Channels",
       "nav.about": "About",
@@ -424,7 +453,7 @@
       "hero.kicker": "Critica · micro-company",
       "hero.geo": "Krasnodar, Russia",
       "hero.title": "Apps that run <span class=\"hl\">locally</span>",
-      "hero.lead": "Privacy by default: your data stays on your computer. Beyond apps, we are planning Minecraft mods and our own Minecraft client.",
+      "hero.lead": "Privacy by default: your data stays on your computer. Beyond apps, we make the ItemGuide mod for Minecraft and are planning our own Minecraft client.",
       "hero.cta.projects": "Browse projects",
       "hero.cta.github": "GitHub profile",
       "hero.m1": "Windows · Linux",
@@ -444,9 +473,13 @@
       "nl.f2": "Turbo mode (Ctrl+Alt+T): pauses background processes, switches to the High Performance power plan and cleans RAM",
       "nl.f3": "29 reversible Windows tweaks: gaming, interface, system, privacy",
       "nl.f4": "Startup manager, temp and cache cleanup, CPU benchmark, system report; installer and portable version",
+      "ig.desc": "ItemGuide is a Fabric mod for Minecraft Java Edition 1.20: an item and recipe reference, a beginner guide with advancements, and a floating island with coordinates and FPS.",
+      "ig.f1": "Reference (F8): all items and blocks, stats, creative tabs, recipes and how to craft",
+      "ig.f2": "Beginner helper (F7, F9): 14 steps for your first survival world with hints and an advancement tree",
+      "ig.f3": "Island (F6): player head, coordinates and FPS in a compact liquid-glass panel",
+      "ig.f4": "Russian and English languages; keys can be rebound in “Controls → ItemGuide”",
       "soon.title": "Coming soon",
-      "soon.desc": "We do more than apps: Minecraft mods and our own Minecraft client are planned.",
-      "soon.mods": "Minecraft mods",
+      "soon.desc": "We do more than apps: our own Minecraft client is planned.",
       "soon.client": "Minecraft client",
       "soon.plan": "planned",
       "launcher.status": "in development",
@@ -461,7 +494,7 @@
     },
     "de": {
       "page.title": "MRNerray — Apps, die lokal laufen",
-      "page.desc": "Critica ist ein kleines Unternehmen aus Krasnodar: lokale Apps (MultiPass), geplant sind Minecraft-Mods und ein eigener Minecraft-Client.",
+      "page.desc": "Critica ist ein kleines Unternehmen aus Krasnodar: lokale Apps (MultiPass, Naladchik), der ItemGuide-Mod für Minecraft und ein eigener Minecraft-Client in Planung.",
       "nav.projects": "Projekte",
       "nav.channels": "Kanäle",
       "nav.about": "Über uns",
@@ -470,7 +503,7 @@
       "hero.kicker": "Critica · kleines Unternehmen",
       "hero.geo": "Krasnodar, Russland",
       "hero.title": "Apps, die <span class=\"hl\">lokal</span> laufen",
-      "hero.lead": "Datenschutz von Anfang an: Ihre Daten bleiben auf Ihrem Computer. Neben Apps planen wir Minecraft-Mods und einen eigenen Minecraft-Client.",
+      "hero.lead": "Datenschutz von Anfang an: Ihre Daten bleiben auf Ihrem Computer. Neben Apps entwickeln wir den ItemGuide-Mod für Minecraft und planen einen eigenen Minecraft-Client.",
       "hero.cta.projects": "Projekte ansehen",
       "hero.cta.github": "GitHub-Profil",
       "hero.m1": "Windows · Linux",
@@ -490,9 +523,13 @@
       "nl.f2": "Turbo-Modus (Ctrl+Alt+T): pausiert Hintergrundprozesse, wechselt auf den Energiesparplan „Höchstleistung“ und leert den RAM",
       "nl.f3": "29 umkehrbare Windows-Tweaks: Spiele, Oberfläche, System, Datenschutz",
       "nl.f4": "Autostart, Bereinigung von Temp-Dateien und Caches, CPU-Test, Systembericht; Installer und portable Version",
+      "ig.desc": "ItemGuide ist ein Fabric-Mod für Minecraft Java Edition 1.20: Referenz für Gegenstände und Rezepte, Anfänger-Helfer mit Erfolgen und eine schwebende Insel mit Koordinaten und FPS.",
+      "ig.f1": "Referenz (F8): alle Gegenstände und Blöcke, Werte, Kreativ-Tabs, Rezepte und Herstellung",
+      "ig.f2": "Anfänger-Helfer (F7, F9): 14 Schritte für die erste Überlebenswelt mit Hinweisen und Erfolgsbaum",
+      "ig.f3": "Insel (F6): Spielerkopf, Koordinaten und FPS in einer kompakten Liquid-Glass-Leiste",
+      "ig.f4": "Sprachen Russisch und Englisch; Tasten sind unter „Steuerung → ItemGuide“ änderbar",
       "soon.title": "Demnächst",
-      "soon.desc": "Wir machen mehr als Apps: Geplant sind Minecraft-Mods und ein eigener Minecraft-Client.",
-      "soon.mods": "Minecraft-Mods",
+      "soon.desc": "Wir machen mehr als Apps: Geplant ist ein eigener Minecraft-Client.",
       "soon.client": "Minecraft-Client",
       "soon.plan": "geplant",
       "launcher.status": "in Entwicklung",
@@ -507,7 +544,7 @@
     },
     "fr": {
       "page.title": "MRNerray — des applications qui fonctionnent en local",
-      "page.desc": "Critica est une petite entreprise de Krasnodar : des applications locales (MultiPass), avec des mods Minecraft et notre propre client Minecraft en projet.",
+      "page.desc": "Critica est une petite entreprise de Krasnodar : des applications locales (MultiPass, Naladchik), le mod ItemGuide pour Minecraft et notre propre client Minecraft en projet.",
       "nav.projects": "Projets",
       "nav.channels": "Chaînes",
       "nav.about": "À propos",
@@ -516,7 +553,7 @@
       "hero.kicker": "Critica · petite entreprise",
       "hero.geo": "Krasnodar, Russie",
       "hero.title": "Des applications qui fonctionnent <span class=\"hl\">en local</span>",
-      "hero.lead": "La confidentialité par défaut : vos données restent sur votre ordinateur. Outre les applications, nous préparons des mods Minecraft et notre propre client Minecraft.",
+      "hero.lead": "La confidentialité par défaut : vos données restent sur votre ordinateur. Outre les applications, nous développons le mod ItemGuide pour Minecraft et préparons notre propre client Minecraft.",
       "hero.cta.projects": "Voir les projets",
       "hero.cta.github": "Profil GitHub",
       "hero.m1": "Windows · Linux",
@@ -536,9 +573,13 @@
       "nl.f2": "Mode Turbo (Ctrl+Alt+T) : met en pause les processus d'arrière-plan, passe au plan d'alimentation « Performances élevées » et vide la RAM",
       "nl.f3": "29 réglages Windows réversibles : jeux, interface, système, confidentialité",
       "nl.f4": "Démarrage, nettoyage des fichiers temporaires et caches, test du processeur, rapport système ; installateur et version portable",
+      "ig.desc": "ItemGuide est un mod Fabric pour Minecraft Java Edition 1.20 : référence des objets et recettes, aide débutant avec succès et îlot flottant avec coordonnées et FPS.",
+      "ig.f1": "Référence (F8) : tous les objets et blocs, caractéristiques, onglets créatifs, recettes et fabrication",
+      "ig.f2": "Aide débutant (F7, F9) : 14 étapes pour le premier monde survie, avec astuces et arbre de succès",
+      "ig.f3": "Îlot (F6) : tête du joueur, coordonnées et FPS dans un panneau liquid glass compact",
+      "ig.f4": "Langues russe et anglaise ; les touches se changent dans « Contrôles → ItemGuide »",
       "soon.title": "Bientôt",
-      "soon.desc": "Nous faisons plus que des applications : des mods Minecraft et notre propre client Minecraft sont prévus.",
-      "soon.mods": "Mods Minecraft",
+      "soon.desc": "Nous faisons plus que des applications : notre propre client Minecraft est prévu.",
       "soon.client": "Client Minecraft",
       "soon.plan": "prévu",
       "launcher.status": "en développement",
@@ -553,7 +594,7 @@
     },
     "es": {
       "page.title": "MRNerray — aplicaciones que funcionan en local",
-      "page.desc": "Critica es una microempresa de Krasnodar: aplicaciones locales (MultiPass), con mods para Minecraft y nuestro propio cliente de Minecraft en proyecto.",
+      "page.desc": "Critica es una microempresa de Krasnodar: aplicaciones locales (MultiPass, Naladchik), el mod ItemGuide para Minecraft y nuestro propio cliente de Minecraft en proyecto.",
       "nav.projects": "Proyectos",
       "nav.channels": "Canales",
       "nav.about": "Acerca de",
@@ -562,7 +603,7 @@
       "hero.kicker": "Critica · microempresa",
       "hero.geo": "Krasnodar, Rusia",
       "hero.title": "Aplicaciones que funcionan <span class=\"hl\">en local</span>",
-      "hero.lead": "Privacidad por defecto: tus datos se quedan en tu ordenador. Además de aplicaciones, planeamos mods para Minecraft y nuestro propio cliente de Minecraft.",
+      "hero.lead": "Privacidad por defecto: tus datos se quedan en tu ordenador. Además de aplicaciones, hacemos el mod ItemGuide para Minecraft y planeamos nuestro propio cliente de Minecraft.",
       "hero.cta.projects": "Ver proyectos",
       "hero.cta.github": "Perfil de GitHub",
       "hero.m1": "Windows · Linux",
@@ -582,9 +623,13 @@
       "nl.f2": "Modo Turbo (Ctrl+Alt+T): pausa los procesos en segundo plano, cambia al plan de energía «Alto rendimiento» y limpia la RAM",
       "nl.f3": "29 ajustes reversibles de Windows: juegos, interfaz, sistema, privacidad",
       "nl.f4": "Inicio automático, limpieza de archivos temporales y cachés, test de CPU, informe del sistema; instalador y versión portátil",
+      "ig.desc": "ItemGuide es un mod de Fabric para Minecraft Java Edition 1.20: referencia de objetos y recetas, ayudante para principiantes con logros e isla flotante con coordenadas y FPS.",
+      "ig.f1": "Referencia (F8): todos los objetos y bloques, características, pestañas creativas, recetas y fabricación",
+      "ig.f2": "Ayudante para principiantes (F7, F9): 14 pasos para tu primer mundo de supervivencia, con consejos y árbol de logros",
+      "ig.f3": "Isla (F6): cabeza del jugador, coordenadas y FPS en un panel compacto de liquid glass",
+      "ig.f4": "Idiomas ruso e inglés; las teclas se cambian en «Controles → ItemGuide»",
       "soon.title": "Próximamente",
-      "soon.desc": "Hacemos más que aplicaciones: planeamos mods para Minecraft y nuestro propio cliente de Minecraft.",
-      "soon.mods": "Mods para Minecraft",
+      "soon.desc": "Hacemos más que aplicaciones: planeamos nuestro propio cliente de Minecraft.",
       "soon.client": "Cliente de Minecraft",
       "soon.plan": "planeado",
       "launcher.status": "en desarrollo",
@@ -599,7 +644,7 @@
     },
     "pt": {
       "page.title": "MRNerray — aplicativos que funcionam localmente",
-      "page.desc": "A Critica é uma microempresa de Krasnodar: aplicativos locais (MultiPass), com mods para Minecraft e nosso próprio cliente de Minecraft em planos.",
+      "page.desc": "A Critica é uma microempresa de Krasnodar: aplicativos locais (MultiPass, Naladchik), o mod ItemGuide para Minecraft e nosso próprio cliente de Minecraft em planos.",
       "nav.projects": "Projetos",
       "nav.channels": "Canais",
       "nav.about": "Sobre",
@@ -608,7 +653,7 @@
       "hero.kicker": "Critica · microempresa",
       "hero.geo": "Krasnodar, Rússia",
       "hero.title": "Aplicativos que funcionam <span class=\"hl\">localmente</span>",
-      "hero.lead": "Privacidade por padrão: seus dados ficam no seu computador. Além dos aplicativos, planejamos mods para Minecraft e nosso próprio cliente de Minecraft.",
+      "hero.lead": "Privacidade por padrão: seus dados ficam no seu computador. Além dos aplicativos, fazemos o mod ItemGuide para Minecraft e planejamos nosso próprio cliente de Minecraft.",
       "hero.cta.projects": "Ver projetos",
       "hero.cta.github": "Perfil no GitHub",
       "hero.m1": "Windows · Linux",
@@ -628,9 +673,13 @@
       "nl.f2": "Modo Turbo (Ctrl+Alt+T): pausa os processos em segundo plano, muda para o plano de energia «Alto desempenho» e limpa a RAM",
       "nl.f3": "29 ajustes reversíveis do Windows: jogos, interface, sistema, privacidade",
       "nl.f4": "Inicialização, limpeza de arquivos temporários e caches, teste de CPU, relatório do sistema; instalador e versão portátil",
+      "ig.desc": "O ItemGuide é um mod Fabric para Minecraft Java Edition 1.20: referência de itens e receitas, ajudante para iniciantes com conquistas e ilha flutuante com coordenadas e FPS.",
+      "ig.f1": "Referência (F8): todos os itens e blocos, características, abas criativas, receitas e fabricação",
+      "ig.f2": "Ajudante para iniciantes (F7, F9): 14 passos para o primeiro mundo de sobrevivência, com dicas e árvore de conquistas",
+      "ig.f3": "Ilha (F6): cabeça do jogador, coordenadas e FPS em um painel compacto de liquid glass",
+      "ig.f4": "Idiomas russo e inglês; as teclas podem ser alteradas em «Controles → ItemGuide»",
       "soon.title": "Em breve",
-      "soon.desc": "Fazemos mais do que aplicativos: planejamos mods para Minecraft e nosso próprio cliente de Minecraft.",
-      "soon.mods": "Mods para Minecraft",
+      "soon.desc": "Fazemos mais do que aplicativos: planejamos nosso próprio cliente de Minecraft.",
       "soon.client": "Cliente de Minecraft",
       "soon.plan": "planejado",
       "launcher.status": "em desenvolvimento",
@@ -645,7 +694,7 @@
     },
     "zh": {
       "page.title": "MRNerray — 本地运行的应用",
-      "page.desc": "Critica 是一家来自克拉斯诺达尔的迷你公司：本地应用（MultiPass），并计划推出 Minecraft 模组和自有 Minecraft 客户端。",
+      "page.desc": "Critica 是一家来自克拉斯诺达尔的迷你公司：本地应用（MultiPass、Naladchik）、Minecraft 模组 ItemGuide，并计划推出自有 Minecraft 客户端。",
       "nav.projects": "项目",
       "nav.channels": "频道",
       "nav.about": "关于",
@@ -654,7 +703,7 @@
       "hero.kicker": "Critica · 迷你公司",
       "hero.geo": "克拉斯诺达尔，俄罗斯",
       "hero.title": "在<span class=\"hl\">本地</span>运行的应用",
-      "hero.lead": "默认保护隐私：数据只保存在你的电脑上。除了应用，我们还计划推出 Minecraft 模组和自有 Minecraft 客户端。",
+      "hero.lead": "默认保护隐私：数据只保存在你的电脑上。除了应用，我们还制作 Minecraft 模组 ItemGuide，并计划推出自有 Minecraft 客户端。",
       "hero.cta.projects": "查看项目",
       "hero.cta.github": "GitHub 主页",
       "hero.m1": "Windows · Linux",
@@ -674,9 +723,13 @@
       "nl.f2": "涡轮模式 (Ctrl+Alt+T)：暂停后台进程、切换至“高性能”电源计划并清理内存",
       "nl.f3": "29 项可逆的 Windows 调整：游戏、界面、系统、隐私",
       "nl.f4": "启动项管理、临时文件和缓存清理、CPU 测试、系统报告；安装程序与便携版",
+      "ig.desc": "ItemGuide 是适用于 Minecraft Java Edition 1.20 的 Fabric 模组：物品与配方参考、带成就的新手助手，以及显示坐标和 FPS 的悬浮信息岛。",
+      "ig.f1": "参考手册 (F8)：所有物品和方块、属性、创造模式标签页、配方与合成方法",
+      "ig.f2": "新手助手 (F7, F9)：14 个步骤帮助你的第一个生存世界，含提示与成就树",
+      "ig.f3": "信息岛 (F6)：玩家头像、坐标和 FPS 显示在紧凑的 liquid glass 面板中",
+      "ig.f4": "支持俄语和英语，按键可在「控制 → ItemGuide」中重新绑定",
       "soon.title": "敬请期待",
-      "soon.desc": "我们做的不仅是应用：Minecraft 模组和自有 Minecraft 客户端都在计划中。",
-      "soon.mods": "Minecraft 模组",
+      "soon.desc": "我们做的不仅是应用：自有 Minecraft 客户端正在计划中。",
       "soon.client": "Minecraft 客户端",
       "soon.plan": "计划中",
       "launcher.status": "开发中",
@@ -691,7 +744,7 @@
     },
     "ja": {
       "page.title": "MRNerray — ローカルで動くアプリ",
-      "page.desc": "Critica はクラスノダールの小さな会社です。ローカルアプリ（MultiPass）に加え、Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
+      "page.desc": "Critica はクラスノダールの小さな会社です。ローカルアプリ（MultiPass、Naladchik）、Minecraft の Mod「ItemGuide」、そして独自の Minecraft クライアントを計画中です。",
       "nav.projects": "プロジェクト",
       "nav.channels": "チャンネル",
       "nav.about": "会社概要",
@@ -700,7 +753,7 @@
       "hero.kicker": "Critica · 小さな会社",
       "hero.geo": "ロシア・クラスノダール",
       "hero.title": "<span class=\"hl\">ローカル</span>で動くアプリ",
-      "hero.lead": "プライバシー第一：データはお使いの PC に残ります。アプリに加えて、Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
+      "hero.lead": "プライバシー第一：データはお使いの PC に残ります。アプリに加えて、Minecraft の Mod「ItemGuide」を作り、独自の Minecraft クライアントを計画中です。",
       "hero.cta.projects": "プロジェクトを見る",
       "hero.cta.github": "GitHub プロフィール",
       "hero.m1": "Windows · Linux",
@@ -720,9 +773,13 @@
       "nl.f2": "ターボ モード (Ctrl+Alt+T)：バックグラウンド プロセスを一時停止し、「高パフォーマンス」電源プランに切り替え、メモリを解放",
       "nl.f3": "29 個の元に戻せる Windows 調整：ゲーム、インターフェース、システム、プライバシー",
       "nl.f4": "スタートアップ管理、一時ファイルとキャッシュの削除、CPU テスト、システム レポート；インストーラーとポータブル版",
+      "ig.desc": "ItemGuide は Minecraft Java Edition 1.20 の Fabric 向け MOD：アイテムとレシピの図鑑、実績付きの初心者ガイド、座標と FPS を表示するフローティング アイランド。",
+      "ig.f1": "図鑑 (F8)：すべてのアイテムとブロック、性能、クリエイティブ タブ、レシピと作り方",
+      "ig.f2": "初心者ガイド (F7, F9)：最初のサバイバル ワールドのための 14 ステップ、ヒントと実績ツリー付き",
+      "ig.f3": "アイランド (F6)：プレイヤーの頭、座標、FPS をコンパクトな liquid glass パネルに表示",
+      "ig.f4": "言語はロシア語と英語、キーは「操作方法 → ItemGuide」で変更可能",
       "soon.title": "近日公開",
-      "soon.desc": "アプリだけではありません。Minecraft の Mod と独自の Minecraft クライアントを計画中です。",
-      "soon.mods": "Minecraft の Mod",
+      "soon.desc": "アプリだけではありません。独自の Minecraft クライアントを計画中です。",
       "soon.client": "Minecraft クライアント",
       "soon.plan": "予定",
       "launcher.status": "開発中",
