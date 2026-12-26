@@ -101,7 +101,6 @@
   h2{font-size:clamp(26px, 3.2vw, 38px); letter-spacing:-.025em; margin:0 0 10px; font-weight:800}
   .sec-lead{color:var(--muted); margin:0 0 26px; max-width:60ch; font-size:16.5px}
   .cards{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px; align-items:stretch}
-  .cards-col{display:grid; gap:20px; align-content:start; align-items:stretch}
   .card{background:linear-gradient(180deg, var(--surface-2), var(--surface));
     border:1px solid var(--border); border-radius:22px; padding:26px;
     box-shadow:0 30px 80px -40px rgba(0,0,0,.8); transition:border-color .25s, transform .2s}
@@ -110,8 +109,7 @@
     color:var(--on-accent); background:linear-gradient(135deg, var(--accent), var(--accent-2));
     box-shadow:0 12px 30px -12px var(--accent)}
   .proj-ico svg{width:28px; height:28px}
-  .launcher-ico{background:linear-gradient(135deg, #34D399, #22D3EE); box-shadow:0 12px 30px -12px #34D399}
-  .launcher .proj-top{margin-bottom:0}
+  .kb-ico{background:linear-gradient(135deg, #8b6cf5, #c0a6ff); box-shadow:0 12px 30px -12px #8b6cf5}
   .nl-ico{background:linear-gradient(135deg, #FCD34D, #F59E0B); box-shadow:0 12px 30px -12px #F59E0B}
   .ig-ico{background:linear-gradient(135deg, #7BC96F, #B7E86E); box-shadow:0 12px 30px -12px #7BC96F}
   h3{margin:0; font-size:24px; letter-spacing:-.02em}
@@ -127,7 +125,7 @@
     background:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
   .card.proj{display:flex; flex-direction:column}
   .proj-links{display:flex; flex-wrap:wrap; gap:10px; margin-top:auto}
-  .soon{display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  .soon{grid-column:1 / -1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
     border-style:dashed; border-color:var(--border-hi); background:transparent; box-shadow:none}
   .soon-ico{width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
     border:1px solid var(--border-hi); color:var(--accent); margin-bottom:16px}
@@ -322,30 +320,40 @@
           <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/ItemGuide" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
         </div>
       </article>
-      <div class="cards-col">
-        <article class="card launcher">
-          <div class="proj-top">
-            <div class="proj-ico launcher-ico">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4M12 11v10"/></svg>
-            </div>
-            <div>
-              <h3>MRNerray Launcher</h3>
-              <span class="badge dev" data-i18n="launcher.status">в разработке</span>
-            </div>
+      <article class="card proj kb">
+        <div class="proj-top">
+          <div class="proj-ico kb-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7z"/><path d="M5 7l7 4 7-4M12 11v10"/></svg>
           </div>
-        </article>
-        <article class="card soon">
-          <div class="soon-ico">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <div>
+            <h3>Kubolit</h3>
+            <span class="badge">v1.0.0 · Windows · GPL v3</span>
           </div>
-          <h3 data-i18n="soon.title">Скоро здесь</h3>
-          <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — собственный клиент Minecraft.</p>
-          <ul class="plans">
-            <li><span data-i18n="soon.client">Клиент Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
-          </ul>
-          <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
-        </article>
-      </div>
+        </div>
+        <p class="proj-desc" data-i18n="kb.desc">Kubolit — минималистичный лаунчер Minecraft Java Edition: вход через Microsoft, Ely.by и офлайн-аккаунт, загрузчики Fabric, Quilt, Forge и NeoForge, инстансы как в Prism Launcher и один портативный exe.</p>
+        <ul class="feats">
+          <li data-i18n="kb.f1">Инстансы: у каждого своя версия, загрузчик, память, Java, моды, миры и заметки</li>
+          <li data-i18n="kb.f2">Вход Microsoft, Ely.by и офлайн-аккаунт; смена скина для Microsoft</li>
+          <li data-i18n="kb.f3">Загрузчики Fabric, Quilt, Forge, NeoForge и полный список версий Minecraft</li>
+          <li data-i18n="kb.f4">Java Temurin скачивается сама, «Что нового» из Minecraft Wiki, портативный exe</li>
+        </ul>
+        <div class="proj-links">
+          <a class="btn btn-primary btn-sm" href="https://mrnerray.github.io/KuboLit-Launcher/" data-i18n="mp.site">Сайт проекта</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/KuboLit-Launcher/releases/latest/download/Kubolit-1.0.0.exe" target="_blank" rel="noopener" data-i18n="mp.download">Скачать</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/MRNerray/KuboLit-Launcher" target="_blank" rel="noopener" data-i18n="mp.source">Исходный код</a>
+        </div>
+      </article>
+      <article class="card soon">
+        <div class="soon-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <h3 data-i18n="soon.title">Скоро здесь</h3>
+        <p data-i18n="soon.desc">Мы делаем не только приложения: в планах — собственный клиент Minecraft.</p>
+        <ul class="plans">
+          <li><span data-i18n="soon.client">Клиент Minecraft</span><em data-i18n="soon.plan">планируется</em></li>
+        </ul>
+        <a class="link" href="https://github.com/MRNerray?tab=repositories" target="_blank" rel="noopener" data-i18n="soon.link">Все репозитории →</a>
+      </article>
     </div>
   </div>
 </section>
@@ -403,7 +411,8 @@
       <a href="https://github.com/MRNerray" target="_blank" rel="noopener">GitHub</a> ·
       <a href="https://mrnerray.github.io/MultiPass/">MultiPass</a> ·
       <a href="https://mrnerray.github.io/Naladchik/">Наладчик</a> ·
-      <a href="https://mrnerray.github.io/ItemGuide/">ItemGuide</a>
+      <a href="https://mrnerray.github.io/ItemGuide/">ItemGuide</a> ·
+      <a href="https://mrnerray.github.io/KuboLit-Launcher/">Kubolit</a>
     </span>
   </div>
 </footer>
@@ -451,11 +460,15 @@
       "ig.f2": "Помощник новичка (F7, F9): 14 шагов для первого мира с подсказками и деревом достижений",
       "ig.f3": "Островок (F6): голова игрока, координаты и FPS в компактной панели liquid glass",
       "ig.f4": "Русский и английский язык, клавиши переназначаются в «Управление → ItemGuide»",
+      "kb.desc": "Kubolit — минималистичный лаунчер Minecraft Java Edition: вход через Microsoft, Ely.by и офлайн-аккаунт, загрузчики Fabric, Quilt, Forge и NeoForge, инстансы как в Prism Launcher и один портативный exe.",
+      "kb.f1": "Инстансы: у каждого своя версия, загрузчик, память, Java, моды, миры и заметки",
+      "kb.f2": "Вход Microsoft, Ely.by и офлайн-аккаунт; смена скина для Microsoft",
+      "kb.f3": "Загрузчики Fabric, Quilt, Forge, NeoForge и полный список версий Minecraft",
+      "kb.f4": "Java Temurin скачивается сама, «Что нового» из Minecraft Wiki, портативный exe",
       "soon.title": "Скоро здесь",
       "soon.desc": "Мы делаем не только приложения: в планах — собственный клиент Minecraft.",
       "soon.client": "Клиент Minecraft",
       "soon.plan": "планируется",
-      "launcher.status": "в разработке",
       "soon.link": "Все репозитории →",
       "sec.channels.title": "Каналы и связь",
       "sec.channels.lead": "Анонсы, обзоры и новости проектов.",
@@ -504,11 +517,15 @@
       "ig.f2": "Beginner helper (F7, F9): 14 steps for your first survival world with hints and an advancement tree",
       "ig.f3": "Island (F6): player head, coordinates and FPS in a compact liquid-glass panel",
       "ig.f4": "Russian and English languages; keys can be rebound in “Controls → ItemGuide”",
+      "kb.desc": "Kubolit is a minimalist Minecraft Java Edition launcher: sign in with Microsoft, Ely.by or offline, loaders Fabric, Quilt, Forge and NeoForge, Prism-style instances and a single portable exe.",
+      "kb.f1": "Instances: each has its own version, loader, memory, Java, mods, worlds and notes",
+      "kb.f2": "Microsoft, Ely.by and offline accounts; skin upload for Microsoft",
+      "kb.f3": "Fabric, Quilt, Forge and NeoForge loaders plus the full list of Minecraft versions",
+      "kb.f4": "Downloads the needed Temurin Java itself, «What's new» from the Minecraft Wiki, portable exe",
       "soon.title": "Coming soon",
       "soon.desc": "We do more than apps: our own Minecraft client is planned.",
       "soon.client": "Minecraft client",
       "soon.plan": "planned",
-      "launcher.status": "in development",
       "soon.link": "All repositories →",
       "sec.channels.title": "Channels & contact",
       "sec.channels.lead": "Announcements, reviews and project news.",
@@ -557,11 +574,15 @@
       "ig.f2": "Anfänger-Helfer (F7, F9): 14 Schritte für die erste Überlebenswelt mit Hinweisen und Erfolgsbaum",
       "ig.f3": "Insel (F6): Spielerkopf, Koordinaten und FPS in einer kompakten Liquid-Glass-Leiste",
       "ig.f4": "Sprachen Russisch und Englisch; Tasten sind unter „Steuerung → ItemGuide“ änderbar",
+      "kb.desc": "Kubolit ist ein minimalistischer Launcher für Minecraft Java Edition: Anmeldung über Microsoft, Ely.by oder offline, Loader Fabric, Quilt, Forge und NeoForge, Instanzen wie in Prism Launcher und eine portable EXE.",
+      "kb.f1": "Instanzen: jede mit eigener Version, Loader, RAM, Java, Mods, Welten und Notizen",
+      "kb.f2": "Anmeldung über Microsoft, Ely.by und Offline-Konto; Skin-Wechsel für Microsoft",
+      "kb.f3": "Loader Fabric, Quilt, Forge, NeoForge und die vollständige Versionsliste von Minecraft",
+      "kb.f4": "Lädt die passende Temurin-Java selbst herunter, „Was ist neu“ aus dem Minecraft-Wiki, portable EXE",
       "soon.title": "Demnächst",
       "soon.desc": "Wir machen mehr als Apps: Geplant ist ein eigener Minecraft-Client.",
       "soon.client": "Minecraft-Client",
       "soon.plan": "geplant",
-      "launcher.status": "in Entwicklung",
       "soon.link": "Alle Repositories →",
       "sec.channels.title": "Kanäle & Kontakt",
       "sec.channels.lead": "Ankündigungen, Reviews und Projektnews.",
@@ -610,11 +631,15 @@
       "ig.f2": "Aide débutant (F7, F9) : 14 étapes pour le premier monde survie, avec astuces et arbre de succès",
       "ig.f3": "Îlot (F6) : tête du joueur, coordonnées et FPS dans un panneau liquid glass compact",
       "ig.f4": "Langues russe et anglaise ; les touches se changent dans « Contrôles → ItemGuide »",
+      "kb.desc": "Kubolit est un lanceur minimaliste pour Minecraft Java Edition : connexion Microsoft, Ely.by ou hors ligne, loaders Fabric, Quilt, Forge et NeoForge, instances façon Prism Launcher et un seul exe portable.",
+      "kb.f1": "Instances : chacune a sa version, son loader, sa mémoire, sa Java, ses mods, ses mondes et ses notes",
+      "kb.f2": "Connexion Microsoft, Ely.by et compte hors ligne ; changement de skin pour Microsoft",
+      "kb.f3": "Loaders Fabric, Quilt, Forge, NeoForge et liste complète des versions de Minecraft",
+      "kb.f4": "Télécharge elle-même le Java Temurin requis, « Nouveautés » depuis le wiki Minecraft, exe portable",
       "soon.title": "Bientôt",
       "soon.desc": "Nous faisons plus que des applications : notre propre client Minecraft est prévu.",
       "soon.client": "Client Minecraft",
       "soon.plan": "prévu",
-      "launcher.status": "en développement",
       "soon.link": "Tous les dépôts →",
       "sec.channels.title": "Chaînes et contact",
       "sec.channels.lead": "Annonces, revues et actualités des projets.",
@@ -663,11 +688,15 @@
       "ig.f2": "Ayudante para principiantes (F7, F9): 14 pasos para tu primer mundo de supervivencia, con consejos y árbol de logros",
       "ig.f3": "Isla (F6): cabeza del jugador, coordenadas y FPS en un panel compacto de liquid glass",
       "ig.f4": "Idiomas ruso e inglés; las teclas se cambian en «Controles → ItemGuide»",
+      "kb.desc": "Kubolit es un lanzador minimalista de Minecraft Java Edition: inicio de sesión con Microsoft, Ely.by u offline, loaders Fabric, Quilt, Forge y NeoForge, instancias al estilo Prism Launcher y un único exe portátil.",
+      "kb.f1": "Instancias: cada una con su versión, loader, memoria, Java, mods, mundos y notas",
+      "kb.f2": "Acceso con Microsoft, Ely.by y cuenta offline; cambio de skin para Microsoft",
+      "kb.f3": "Loaders Fabric, Quilt, Forge y NeoForge y la lista completa de versiones de Minecraft",
+      "kb.f4": "Descarga sola el Java Temurin necesario, «Novedades» de la Minecraft Wiki, exe portátil",
       "soon.title": "Próximamente",
       "soon.desc": "Hacemos más que aplicaciones: planeamos nuestro propio cliente de Minecraft.",
       "soon.client": "Cliente de Minecraft",
       "soon.plan": "planeado",
-      "launcher.status": "en desarrollo",
       "soon.link": "Todos los repositorios →",
       "sec.channels.title": "Canales y contacto",
       "sec.channels.lead": "Anuncios, reseñas y noticias de los proyectos.",
@@ -716,11 +745,15 @@
       "ig.f2": "Ajudante para iniciantes (F7, F9): 14 passos para o primeiro mundo de sobrevivência, com dicas e árvore de conquistas",
       "ig.f3": "Ilha (F6): cabeça do jogador, coordenadas e FPS em um painel compacto de liquid glass",
       "ig.f4": "Idiomas russo e inglês; as teclas podem ser alteradas em «Controles → ItemGuide»",
+      "kb.desc": "Kubolit é um launcher minimalista para Minecraft Java Edition: login com Microsoft, Ely.by ou offline, loaders Fabric, Quilt, Forge e NeoForge, instâncias no estilo Prism Launcher e um único exe portátil.",
+      "kb.f1": "Instâncias: cada uma com sua versão, loader, memória, Java, mods, mundos e notas",
+      "kb.f2": "Login com Microsoft, Ely.by e conta offline; troca de skin para Microsoft",
+      "kb.f3": "Loaders Fabric, Quilt, Forge e NeoForge e a lista completa de versões do Minecraft",
+      "kb.f4": "Baixa sozinho o Java Temurin necessário, «Novidades» da Minecraft Wiki, exe portátil",
       "soon.title": "Em breve",
       "soon.desc": "Fazemos mais do que aplicativos: planejamos nosso próprio cliente de Minecraft.",
       "soon.client": "Cliente de Minecraft",
       "soon.plan": "planejado",
-      "launcher.status": "em desenvolvimento",
       "soon.link": "Todos os repositórios →",
       "sec.channels.title": "Canais e contato",
       "sec.channels.lead": "Anúncios, resenhas e novidades dos projetos.",
@@ -769,11 +802,15 @@
       "ig.f2": "新手助手 (F7, F9)：14 个步骤帮助你的第一个生存世界，含提示与成就树",
       "ig.f3": "信息岛 (F6)：玩家头像、坐标和 FPS 显示在紧凑的 liquid glass 面板中",
       "ig.f4": "支持俄语和英语，按键可在「控制 → ItemGuide」中重新绑定",
+      "kb.desc": "Kubolit 是简约的 Minecraft Java Edition 启动器：支持 Microsoft、Ely.by 和离线账号，Fabric、Quilt、Forge、NeoForge 加载器，类似 Prism Launcher 的实例，以及单个便携 exe。",
+      "kb.f1": "实例：每个实例有自己的版本、加载器、内存、Java、模组、世界和笔记",
+      "kb.f2": "Microsoft、Ely.by 和离线账号登录；Microsoft 账号可更换皮肤",
+      "kb.f3": "Fabric、Quilt、Forge、NeoForge 加载器和完整的 Minecraft 版本列表",
+      "kb.f4": "自动下载所需的 Temurin Java，「更新内容」来自 Minecraft Wiki，便携 exe",
       "soon.title": "敬请期待",
       "soon.desc": "我们做的不仅是应用：自有 Minecraft 客户端正在计划中。",
       "soon.client": "Minecraft 客户端",
       "soon.plan": "计划中",
-      "launcher.status": "开发中",
       "soon.link": "全部仓库 →",
       "sec.channels.title": "频道与联系",
       "sec.channels.lead": "项目公告、评测与最新动态。",
@@ -822,11 +859,15 @@
       "ig.f2": "初心者ガイド (F7, F9)：最初のサバイバル ワールドのための 14 ステップ、ヒントと実績ツリー付き",
       "ig.f3": "アイランド (F6)：プレイヤーの頭、座標、FPS をコンパクトな liquid glass パネルに表示",
       "ig.f4": "言語はロシア語と英語、キーは「操作方法 → ItemGuide」で変更可能",
+      "kb.desc": "Kubolit は Minecraft Java Edition のミニマルなランチャー：Microsoft・Ely.by・オフラインのログイン、Fabric・Quilt・Forge・NeoForge のローダー、Prism Launcher 風のインスタンス、1 つのポータブル exe。",
+      "kb.f1": "インスタンス：バージョン、ローダー、メモリ、Java、MOD、ワールド、メモを個別に管理",
+      "kb.f2": "Microsoft・Ely.by・オフラインのログイン、Microsoft のスキン変更",
+      "kb.f3": "Fabric・Quilt・Forge・NeoForge ローダーと Minecraft の全バージョン一覧",
+      "kb.f4": "必要な Temurin Java を自動ダウンロード、Minecraft Wiki の「更新内容」、ポータブル exe",
       "soon.title": "近日公開",
       "soon.desc": "アプリだけではありません。独自の Minecraft クライアントを計画中です。",
       "soon.client": "Minecraft クライアント",
       "soon.plan": "予定",
-      "launcher.status": "開発中",
       "soon.link": "すべてのリポジトリ →",
       "sec.channels.title": "チャンネルと連絡先",
       "sec.channels.lead": "アナウンス、レビュー、プロジェクトの最新情報。",
